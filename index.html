@@ -68,20 +68,6 @@ nav a:hover,nav button:hover {color:var(--rose)}
 .price {font-size:15px;font-weight:600;color:#9e7771;margin:13px}
 .add-btn {background:#80615c;color:white;border:0;padding:12px 22px;font-size:10px;letter-spacing:1px}
 .add-btn:hover {background:var(--gold)}
-.cart-section {display:none;padding:55px 6%;background:var(--cream);min-height:500px}
-.cart-section.active {display:block}
-.cart-section h2 {font:500 42px 'Cormorant Garamond',serif;color:#755955;text-align:center;margin-bottom:30px}
-.cart-content {max-width:800px;margin:auto;background:white;padding:25px}
-.cart-item {display:flex;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #eee}
-.cart-item img {width:75px;height:75px;object-fit:cover}
-.cart-item-info {flex:1}
-.cart-item-info h3 {font:500 20px 'Cormorant Garamond',serif}
-.cart-item-info p {font-size:12px;margin-top:5px}
-.qty-controls {display:flex;align-items:center;gap:10px}
-.qty-controls button {width:27px;height:27px;border:1px solid #ddc9b9;background:white;color:#755955}
-.remove-btn {border:0;background:none;color:#b98586;font-size:11px;margin-top:6px}
-.cart-total {text-align:right;padding:25px 0;font-size:18px;font-weight:600}
-.empty-cart {text-align:center;padding:35px;color:#877975;font-size:13px}
 .banner {padding:80px 20px;text-align:center;background:#f5e9e7}
 .banner h2 {font:500 45px 'Cormorant Garamond',serif;color:#755955;margin-bottom:15px}
 .banner p {font-size:12px;color:#806f69;margin-bottom:25px}
@@ -91,10 +77,10 @@ footer h2 {font:400 36px 'Cormorant Garamond',serif;letter-spacing:5px}
 footer .owner {color:#d3b88a;font:19px 'Cormorant Garamond',serif;margin-top:5px}
 .footer-info {font-size:10px;color:#d8c9c4;line-height:2.2;margin:25px auto}
 .copyright {border-top:1px solid #5b4b47;padding-top:20px;font-size:9px;color:#c2b3ad;letter-spacing:1px}
+
 @media(max-width:800px) {
  .category-grid,.product-grid {grid-template-columns:repeat(2,1fr)}
  .category-card img {height:230px}
- .product-card img {height:240px}
  nav {gap:13px}
 }
 @media(max-width:500px) {
@@ -113,10 +99,6 @@ footer .owner {color:#d3b88a;font:19px 'Cormorant Garamond',serif;margin-top:5px
  .product-card .add-btn {padding:10px 9px;font-size:9px}
  .products-section {padding:35px 4%}
  .products-header h2 {font-size:36px}
- .cart-content {padding:12px}
- .cart-item {gap:8px}
- .cart-item img {width:55px;height:55px}
- .qty-controls {gap:5px}
 }
 </style>
 </head>
@@ -185,12 +167,6 @@ footer .owner {color:#d3b88a;font:19px 'Cormorant Garamond',serif;margin-top:5px
  </div>
  <div class="product-grid" id="product-grid"></div>
 </section>
-
-<section class="cart-section" id="cart-view">
- <button class="back-btn" onclick="showHome()">← ΣΥΝΕΧΙΣΗ ΑΓΟΡΩΝ</button>
- <h2>Το καλάθι μου</h2>
- <div class="cart-content" id="cart-content"></div>
-</section>
 </main>
 
 <footer>
@@ -201,6 +177,8 @@ footer .owner {color:#d3b88a;font:19px 'Cormorant Garamond',serif;margin-top:5px
 </footer>
 
 <script>
+const CART_KEY = 'beautyFlowersCart';
+
 const categories = [
  {id:'christmas',name:'Χριστούγεννα',english:'CHRISTMAS COLLECTION',image:'photo-1512389142860-9c449e58a543'},
  {id:'bouquets',name:'Μπουκέτα',english:'FLOWER BOUQUETS',image:'photo-1520763185298-1b434c919102'},
@@ -235,7 +213,21 @@ const products = [
 ];
 
 const photo = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=85`;
-let cart = [];
+
+function loadCart() {
+ try {
+  const saved = localStorage.getItem(CART_KEY);
+  return saved ? JSON.parse(saved) : [];
+ } catch(error) {
+  return [];
+ }
+}
+
+let cart = loadCart();
+
+function saveCart() {
+ localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
 
 function renderCategories() {
  document.getElementById('category-grid').innerHTML = categories.map(c=>`
@@ -248,18 +240,19 @@ function renderCategories() {
 function showHome() {
  document.getElementById('home-view').style.display='block';
  document.getElementById('products-view').classList.remove('active');
- document.getElementById('cart-view').classList.remove('active');
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function showCategory(id) {
  const category=categories.find(c=>c.id===id);
  if(!category)return;
+
  document.getElementById('home-view').style.display='none';
- document.getElementById('cart-view').classList.remove('active');
  document.getElementById('products-view').classList.add('active');
  document.getElementById('category-title').textContent=category.name;
+
  const list=products.filter(p=>p.cat===id);
+
  document.getElementById('product-grid').innerHTML=list.map(p=>`
  <article class="product-card">
   <img src="${photo(p.image)}" alt="${p.name}">
@@ -268,71 +261,36 @@ function showCategory(id) {
   <div class="price">${p.price.toFixed(2).replace('.',',')} €</div>
   <button class="add-btn" onclick="addToCart(${p.id})">ΠΡΟΣΘΗΚΗ ΣΤΟ ΚΑΛΑΘΙ</button>
  </article>`).join('');
+
  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function addToCart(id) {
  const p=products.find(x=>x.id===id);
+ if(!p)return;
+
  const existing=cart.find(x=>x.id===id);
- if(existing)existing.qty++;
+
+ if(existing) existing.qty++;
  else cart.push({...p,qty:1});
+
+ saveCart();
  updateCartCount();
  alert('Το προϊόν προστέθηκε στο καλάθι!');
 }
 
 function updateCartCount() {
- document.getElementById('cart-count').textContent=cart.reduce((sum,p)=>sum+p.qty,0);
+ const count = cart.reduce((sum,p)=>sum+Number(p.qty),0);
+ document.getElementById('cart-count').textContent=count;
 }
 
 function showCart() {
- document.getElementById('home-view').style.display='none';
- document.getElementById('products-view').classList.remove('active');
- document.getElementById('cart-view').classList.add('active');
- renderCart();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function changeQty(id,amount) {
- const p=cart.find(x=>x.id===id);
- if(!p)return;
- p.qty+=amount;
- if(p.qty<=0)cart=cart.filter(x=>x.id!==id);
- updateCartCount();
- renderCart();
-}
-
-function removeItem(id) {
- cart=cart.filter(x=>x.id!==id);
- updateCartCount();
- renderCart();
-}
-
-function renderCart() {
- const content=document.getElementById('cart-content');
- if(!cart.length) {
-  content.innerHTML='<div class="empty-cart">Το καλάθι σας είναι άδειο.<br><br>Επιλέξτε τα αγαπημένα σας προϊόντα!</div>';
-  return;
- }
- const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
- content.innerHTML=cart.map(p=>`
- <div class="cart-item">
-  <img src="${photo(p.image)}" alt="${p.name}">
-  <div class="cart-item-info">
-   <h3>${p.name}</h3>
-   <p>${p.price.toFixed(2).replace('.',',')} € / τεμάχιο</p>
-   <button class="remove-btn" onclick="removeItem(${p.id})">Αφαίρεση</button>
-  </div>
-  <div class="qty-controls">
-   <button onclick="changeQty(${p.id},-1)">−</button>
-   <span>${p.qty}</span>
-   <button onclick="changeQty(${p.id},1)">+</button>
-  </div>
- </div>`).join('')+
- `<div class="cart-total">Σύνολο: ${total.toFixed(2).replace('.',',')} €</div>
- <p style="font-size:11px;color:#927f77;text-align:right">Οι τιμές είναι ενδεικτικές. Δεν περιλαμβάνονται έξοδα παράδοσης.</p>`;
+ saveCart();
+ window.location.href='kalathi.html';
 }
 
 renderCategories();
+updateCartCount();
 </script>
 </body>
 </html>
