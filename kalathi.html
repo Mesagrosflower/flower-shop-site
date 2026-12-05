@@ -4,458 +4,678 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fffaf8">
-<meta name="description" content="Ολοκλήρωση παραγγελίας BEAUTY FLOWERS">
 <title>Το καλάθι μου | BEAUTY FLOWERS</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
- --rose:#b98586;
- --gold:#b99b6b;
- --dark:#493a35;
- --cream:#fffaf8;
- --green:#75866a;
- --red:#a64d48;
+  --cream: #fbf7f2;
+  --pink: #ead4d2;
+  --gold: #b69a67;
+  --brown: #4b3835;
+  --light: #fffdfb;
 }
-* {box-sizing:border-box;margin:0;padding:0}
-body {font-family:'Montserrat',sans-serif;color:var(--dark);background:var(--cream)}
-a {text-decoration:none;color:inherit}
-button {font-family:inherit;cursor:pointer}
-.topbar {background:#ad8580;color:white;text-align:center;padding:10px;font-size:10px;letter-spacing:2px}
-header {background:white;text-align:center;padding:20px 15px;box-shadow:0 2px 15px #0000000a}
-header img {width:260px;max-width:85%;height:auto}
-header p {font:18px 'Cormorant Garamond',serif;color:#80615c;margin-top:5px}
-main {max-width:950px;margin:45px auto;padding:0 18px 70px}
-h1 {font:500 48px 'Cormorant Garamond',serif;color:#755955;text-align:center;margin-bottom:8px}
-.subtitle {text-align:center;font-size:11px;color:#877975;margin-bottom:35px}
-.panel {background:white;padding:28px;margin-bottom:22px;box-shadow:0 5px 25px #50322808}
-h2 {font:500 29px 'Cormorant Garamond',serif;color:#755955;margin-bottom:20px}
-.cart-item {display:flex;align-items:center;gap:15px;padding:17px 0;border-bottom:1px solid #eee}
-.cart-item img {width:85px;height:85px;object-fit:cover}
-.item-info {flex:1;min-width:0}
-.item-info h3 {font:500 22px 'Cormorant Garamond',serif}
-.item-info p {font-size:12px;color:#877975;margin-top:5px}
-.item-value {font-size:12px;font-weight:600;color:#80615c;margin-top:6px}
-.qty {display:flex;align-items:center;gap:9px}
-.qty button {width:29px;height:29px;background:white;border:1px solid #ddc9b9;color:#755955;font-size:16px}
-.qty span {min-width:16px;text-align:center;font-size:12px}
-.remove {display:inline-block;border:0;background:none;color:#b98586;font-size:10px;margin-top:8px;text-decoration:underline}
-.cart-actions {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
-.continue,.clear-cart {display:inline-block;padding:12px 18px;font-size:10px;letter-spacing:1px;background:white}
-.continue {border:1px solid var(--gold);color:#80615c}
-.clear-cart {border:1px solid #d9b8b4;color:#a65e59}
-.clear-cart:hover {background:#fff3f1}
-.total {text-align:right;font-size:20px;font-weight:600;padding-top:23px}
-.note {font-size:10px;color:#95847e;text-align:right;margin-top:8px;line-height:1.8}
-.empty {text-align:center;padding:35px 10px;color:#877975;font-size:13px;line-height:2}
-.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:17px}
-.field {display:flex;flex-direction:column;gap:7px}
-.field.full {grid-column:1/-1}
-label {font-size:10px;letter-spacing:.5px;color:#80615c}
-input,select,textarea {width:100%;padding:13px;border:1px solid #e8dcd7;background:#fffdfc;font:12px 'Montserrat',sans-serif;color:var(--dark);border-radius:0}
-textarea {min-height:90px;resize:vertical}
-input:focus,select:focus,textarea:focus {outline:1px solid var(--rose)}
-.required {color:#b66b6b}
-.payment-options {display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.payment-option {display:flex;align-items:flex-start;gap:10px;border:1px solid #e8dcd7;padding:17px;cursor:pointer;transition:.2s}
-.payment-option:has(input:checked) {border-color:var(--gold);background:#fffaf5}
-.payment-option input {width:16px;height:16px;margin-top:2px;accent-color:#80615c}
-.payment-option strong {display:block;font-size:12px;font-weight:600;color:#755955}
-.payment-option small {display:block;font-size:10px;color:#95847e;line-height:1.7;margin-top:5px}
-.payment-info {display:none;margin-top:14px;padding:15px;background:#faf5ef;border:1px solid #eadfd4;font-size:11px;color:#80615c;line-height:1.8}
-.payment-info.visible {display:block}
-.info {font-size:10px;color:#8e7c75;line-height:1.8;margin-top:14px}
-.submit {width:100%;border:0;background:#80615c;color:white;padding:17px;font:11px 'Montserrat',sans-serif;letter-spacing:2px;margin-top:22px}
-.submit:hover {background:var(--gold)}
-.submit:disabled {opacity:.55;cursor:not-allowed}
-.status-message {display:none;margin-top:15px;padding:14px;font-size:12px;line-height:1.8;text-align:center}
-.status-message.error {display:block;background:#fff0ee;color:#9b4944;border:1px solid #e9c5c0}
-.status-message.loading {display:block;background:#faf5ef;color:#80615c;border:1px solid #e8dcd7}
-.success-panel {display:none;text-align:center;padding:45px 25px;background:white;box-shadow:0 5px 25px #50322808}
-.success-icon {font-size:42px;color:var(--green);margin-bottom:12px}
-.success-panel h2 {font-size:36px;margin-bottom:12px}
-.success-panel p {font-size:12px;line-height:2;color:#817572}
-.success-panel .continue {margin-top:25px}
-footer {background:#382f2e;color:white;padding:35px 20px;text-align:center}
-footer h2 {font:400 30px 'Cormorant Garamond',serif;letter-spacing:4px;color:white;margin:0}
-footer p {font-size:10px;color:#d8c9c4;margin-top:8px;line-height:1.8}
 
-@media(max-width:600px) {
- main {margin:30px auto;padding:0 12px 45px}
- h1 {font-size:39px}
- .panel {padding:18px 14px}
- .form-grid {grid-template-columns:1fr}
- .field.full {grid-column:auto}
- .cart-item {gap:9px;flex-wrap:wrap}
- .cart-item img {width:62px;height:62px}
- .item-info h3 {font-size:18px}
- .qty {gap:5px}
- .payment-options {grid-template-columns:1fr}
- .cart-actions {align-items:stretch}
- .cart-actions a,.cart-actions button {text-align:center}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 15px 15px;
+}
+
+header img {
+  width: 260px;
+  max-width: 80%;
+  height: auto;
+  object-fit: contain;
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  margin: 12px 0 5px;
+}
+
+header p {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.container {
+  max-width: 850px;
+  margin: 25px auto 60px;
+  padding: 25px;
+  background: var(--light);
+  border: 1px solid #eadfd7;
+  border-radius: 12px;
+}
+
+h2 {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 27px;
+  margin: 5px 0 25px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee4dc;
+}
+
+.cart-item img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-info h3 {
+  margin: 0 0 7px;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.item-info p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.quantity button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--gold);
+  background: white;
+  color: var(--brown);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.remove {
+  border: none;
+  background: none;
+  color: #a56d68;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.item-total {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.total {
+  text-align: right;
+  font-size: 23px;
+  font-weight: bold;
+  padding: 25px 0;
+  border-bottom: 1px solid #eee4dc;
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin: 15px 0 30px;
+}
+
+button.primary,
+button.danger {
+  border: none;
+  padding: 13px 22px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+button.primary {
+  background: var(--brown);
+  color: white;
+}
+
+button.danger {
+  background: #ead4d2;
+  color: var(--brown);
+}
+
+.return-area {
+  text-align: center;
+  margin: 25px 0 35px;
+}
+
+.return-link {
+  display: inline-block;
+  padding: 13px 25px;
+  border: 1px solid var(--gold);
+  color: var(--brown);
+  text-decoration: none;
+  letter-spacing: 1px;
+  font-size: 13px;
+  border-radius: 5px;
+  transition: 0.2s;
+}
+
+.return-link:hover {
+  background: var(--pink);
+}
+
+form {
+  margin-top: 25px;
+}
+
+form h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 21px;
+  border-bottom: 1px solid #eadfd7;
+  padding-bottom: 10px;
+  margin-top: 30px;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dfd2c9;
+  border-radius: 5px;
+  background: white;
+  color: var(--brown);
+  font-size: 14px;
+}
+
+.field textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.payment-option {
+  display: block;
+  padding: 13px;
+  border: 1px solid #eadfd7;
+  border-radius: 6px;
+  margin: 10px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.payment-option input {
+  margin-right: 8px;
+}
+
+.payment-note {
+  background: #f8f1eb;
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+.submit-area {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.submit-area button {
+  width: 100%;
+  max-width: 400px;
+  padding: 16px;
+  background: var(--gold);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.submit-area button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px 10px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.success {
+  display: none;
+  text-align: center;
+  padding: 35px 15px;
+  background: #f5f2eb;
+  border-radius: 8px;
+  margin-top: 25px;
+  line-height: 1.7;
+}
+
+.error {
+  display: none;
+  color: #a33;
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: #88766e;
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin: 15px 10px 35px;
+    padding: 17px;
+  }
+
+  .cart-item {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .cart-item img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .item-total {
+    width: 100%;
+    text-align: right;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
 }
 </style>
 </head>
 
 <body>
-<div class="topbar">BEAUTY FLOWERS · ΠΑΡΑΔΟΣΕΙΣ ΣΕ ΟΛΗ ΤΗ ΛΕΣΒΟ</div>
 
 <header>
- <a href="index.html">
-  <img src="logo.png" alt="BEAUTY FLOWERS By Ταξιαρχούλα Καρολίδη">
- </a>
- <p>By Ταξιαρχούλα Καρολίδη</p>
+  <a href="index.html">
+    <img src="logo.png" alt="BEAUTY FLOWERS">
+  </a>
+  <h1>BEAUTY FLOWERS</h1>
+  <p>BY ΤΑΞΙΑΡΧΟΥΛΑ ΚΑΡΟΛΙΔΗ</p>
 </header>
 
-<main>
- <h1>Το καλάθι μου</h1>
- <p class="subtitle">Ελέγξτε την παραγγελία σας και συμπληρώστε τα στοιχεία παράδοσης</p>
+<main class="container">
 
- <section class="panel" id="cart-panel">
-  <h2>Τα προϊόντα σας</h2>
+  <h2>Το καλάθι μου</h2>
+
   <div id="cart-items"></div>
-  <div id="cart-total"></div>
+
+  <div class="total" id="cart-total">Σύνολο: 0,00 €</div>
+
   <div class="cart-actions" id="cart-actions">
-   <a class="continue" href="index.html">← ΣΥΝΕΧΙΣΗ ΑΓΟΡΩΝ</a>
-   <button class="clear-cart" type="button" onclick="clearCart()">ΑΔΕΙΑΣΜΑ ΚΑΛΑΘΙΟΥ</button>
+    <button type="button" class="danger" onclick="clearCart()">
+      ΑΔΕΙΑΣΜΑ ΚΑΛΑΘΙΟΥ
+    </button>
   </div>
- </section>
 
- <form id="order-form">
-  <input type="hidden" name="_subject" value="Νέα παραγγελία BEAUTY FLOWERS">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_honey" style="display:none">
-  <input type="hidden" name="Προϊόντα παραγγελίας" id="order-details">
-  <input type="hidden" name="Σύνολο προϊόντων" id="order-total">
+  <!-- Αυτό το κουμπί παραμένει πάντα ορατό -->
+  <div class="return-area">
+    <a href="index.html" class="return-link">
+      ← ΕΠΙΣΤΡΟΦΗ ΣΤΟ ΚΑΤΑΣΤΗΜΑ
+    </a>
+  </div>
 
-  <section class="panel">
-   <h2>Στοιχεία πελάτη</h2>
-   <div class="form-grid">
-    <div class="field">
-     <label for="customer-name">Ονοματεπώνυμο <span class="required">*</span></label>
-     <input id="customer-name" name="Πελάτης" autocomplete="name" required>
-    </div>
-    <div class="field">
-     <label for="customer-phone">Τηλέφωνο επικοινωνίας <span class="required">*</span></label>
-     <input id="customer-phone" name="Τηλέφωνο πελάτη" type="tel" autocomplete="tel" required>
-    </div>
-    <div class="field full">
-     <label for="customer-email">Email</label>
-     <input id="customer-email" name="Email πελάτη" type="email" autocomplete="email">
-    </div>
-   </div>
-  </section>
+  <form id="order-form">
 
-  <section class="panel">
-   <h2>Στοιχεία παραλήπτη και παράδοσης</h2>
-   <div class="form-grid">
-    <div class="field">
-     <label for="recipient-name">Ονοματεπώνυμο παραλήπτη <span class="required">*</span></label>
-     <input id="recipient-name" name="Παραλήπτης" required>
-    </div>
-    <div class="field">
-     <label for="recipient-phone">Τηλέφωνο παραλήπτη</label>
-     <input id="recipient-phone" name="Τηλέφωνο παραλήπτη" type="tel">
-    </div>
-    <div class="field full">
-     <label for="address">Διεύθυνση παράδοσης <span class="required">*</span></label>
-     <input id="address" name="Διεύθυνση παράδοσης" required placeholder="Οδός, αριθμός, περιοχή">
-    </div>
-    <div class="field">
-     <label for="delivery-date">Ημερομηνία παράδοσης <span class="required">*</span></label>
-     <input id="delivery-date" name="Ημερομηνία παράδοσης" type="date" required>
-    </div>
-    <div class="field">
-     <label for="delivery-time">Επιθυμητή ώρα</label>
-     <select id="delivery-time" name="Επιθυμητή ώρα">
-      <option value="">Δεν υπάρχει προτίμηση</option>
-      <option>Πρωί</option>
-      <option>Μεσημέρι</option>
-      <option>Απόγευμα</option>
-      <option>Συγκεκριμένη ώρα - θα επικοινωνήσουμε</option>
-     </select>
-    </div>
-   </div>
-  </section>
+    <h3>Στοιχεία πελάτη</h3>
 
-  <section class="panel">
-   <h2>Τρόπος πληρωμής</h2>
-   <div class="payment-options">
+    <div class="field">
+      <label for="customer-name">Ονοματεπώνυμο *</label>
+      <input type="text" id="customer-name" name="Ονοματεπώνυμο" required>
+    </div>
+
+    <div class="field">
+      <label for="customer-phone">Τηλέφωνο *</label>
+      <input type="tel" id="customer-phone" name="Τηλέφωνο πελάτη" required>
+    </div>
+
+    <div class="field">
+      <label for="customer-email">Email</label>
+      <input type="email" id="customer-email" name="Email πελάτη">
+    </div>
+
+    <h3>Στοιχεία παραλαβής / παράδοσης</h3>
+
+    <div class="field">
+      <label for="recipient-name">Όνομα παραλήπτη</label>
+      <input type="text" id="recipient-name" name="Όνομα παραλήπτη">
+    </div>
+
+    <div class="field">
+      <label for="recipient-phone">Τηλέφωνο παραλήπτη</label>
+      <input type="tel" id="recipient-phone" name="Τηλέφωνο παραλήπτη">
+    </div>
+
+    <div class="field">
+      <label for="delivery-address">Διεύθυνση παράδοσης *</label>
+      <textarea id="delivery-address" name="Διεύθυνση παράδοσης" required></textarea>
+    </div>
+
+    <div class="field">
+      <label for="delivery-date">Ημερομηνία παράδοσης</label>
+      <input type="date" id="delivery-date" name="Ημερομηνία παράδοσης">
+    </div>
+
+    <div class="field">
+      <label for="delivery-time">Επιθυμητή ώρα παράδοσης</label>
+      <input type="text" id="delivery-time" name="Ώρα παράδοσης" placeholder="π.χ. 12:00 - 14:00">
+    </div>
+
+    <h3>Τρόπος πληρωμής</h3>
+
     <label class="payment-option">
-     <input type="radio" name="Τρόπος πληρωμής" value="Μετρητά κατά την παράδοση" required>
-     <span>
-      <strong>Μετρητά κατά την παράδοση</strong>
-      <small>Πληρωμή κατά την παραλαβή της παραγγελίας.</small>
-     </span>
+      <input type="radio" name="Τρόπος πληρωμής" value="Μετρητά κατά την παράδοση" checked>
+      Μετρητά κατά την παράδοση
     </label>
+
     <label class="payment-option">
-     <input type="radio" name="Τρόπος πληρωμής" value="Τραπεζική κατάθεση" required>
-     <span>
-      <strong>Τραπεζική κατάθεση</strong>
-      <small>Τα στοιχεία κατάθεσης θα δοθούν μετά την επιβεβαίωση της παραγγελίας.</small>
-     </span>
+      <input type="radio" name="Τρόπος πληρωμής" value="Τραπεζική κατάθεση">
+      Τραπεζική κατάθεση
     </label>
-   </div>
-   <div class="payment-info" id="bank-info">
-    Επιλέξατε τραπεζική κατάθεση. Θα επικοινωνήσουμε μαζί σας για την επιβεβαίωση της παραγγελίας και θα σας στείλουμε τα στοιχεία του τραπεζικού λογαριασμού.
-    <strong>Παρακαλούμε μην πραγματοποιήσετε κατάθεση πριν λάβετε την επιβεβαίωσή μας.</strong>
-   </div>
-  </section>
 
-  <section class="panel">
-   <h2>Μήνυμα και επιπλέον πληροφορίες</h2>
-   <div class="form-grid">
-    <div class="field full">
-     <label for="card-message">Μήνυμα για την ευχετήρια κάρτα</label>
-     <textarea id="card-message" name="Μήνυμα ευχετήριας κάρτας" placeholder="Γράψτε εδώ το μήνυμα που θέλετε να συνοδεύει τα λουλούδια..."></textarea>
+    <div class="payment-note">
+      Για πληρωμή με τραπεζική κατάθεση, θα σας αποσταλούν τα στοιχεία
+      του τραπεζικού λογαριασμού μετά την επιβεβαίωση της παραγγελίας.
+      Παρακαλούμε μην πραγματοποιήσετε κατάθεση πριν επικοινωνήσουμε μαζί σας.
     </div>
-    <div class="field full">
-     <label for="notes">Άλλες πληροφορίες για την παραγγελία</label>
-     <textarea id="notes" name="Επιπλέον πληροφορίες" placeholder="π.χ. Να μην αναφερθεί η τιμή στον παραλήπτη..."></textarea>
-    </div>
-   </div>
-   <p class="info">Η αποστολή της φόρμας αποτελεί αίτημα παραγγελίας. Θα επικοινωνήσουμε μαζί σας για επιβεβαίωση διαθεσιμότητας, τελικής τιμής και εξόδων παράδοσης.</p>
-   <button class="submit" id="submit-button" type="submit">ΑΠΟΣΤΟΛΗ ΠΑΡΑΓΓΕΛΙΑΣ</button>
-   <div id="form-status" class="status-message" role="status" aria-live="polite"></div>
-  </section>
- </form>
 
- <section class="success-panel" id="success-panel" role="status">
-  <div class="success-icon">✓</div>
-  <h2>Η παραγγελία σας στάλθηκε!</h2>
-  <p>Σας ευχαριστούμε για την προτίμησή σας στο BEAUTY FLOWERS.</p>
-  <p>Λάβαμε το αίτημά σας και θα επικοινωνήσουμε μαζί σας για την επιβεβαίωση της παραγγελίας και της παράδοσης.</p>
-  <a class="continue" href="index.html">ΕΠΙΣΤΡΟΦΗ ΣΤΟ ΚΑΤΑΣΤΗΜΑ</a>
- </section>
+    <h3>Προσωπικό μήνυμα</h3>
+
+    <div class="field">
+      <label for="card-message">Μήνυμα για την κάρτα</label>
+      <textarea id="card-message" name="Μήνυμα κάρτας" placeholder="Γράψτε εδώ το μήνυμα που θέλετε να συνοδεύει το δώρο σας..."></textarea>
+    </div>
+
+    <div class="field">
+      <label for="order-notes">Επιπλέον σημειώσεις</label>
+      <textarea id="order-notes" name="Επιπλέον σημειώσεις"></textarea>
+    </div>
+
+    <input type="hidden" name="_subject" value="Νέα παραγγελία BEAUTY FLOWERS">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="text" name="_honey" style="display:none">
+
+    <input type="hidden" id="order-products" name="Προϊόντα παραγγελίας">
+    <input type="hidden" id="order-total" name="Συνολικό ποσό">
+
+    <div class="submit-area">
+      <button type="submit" id="submit-button">
+        ΑΠΟΣΤΟΛΗ ΠΑΡΑΓΓΕΛΙΑΣ
+      </button>
+    </div>
+
+    <div class="error" id="error-message">
+      Δεν ήταν δυνατή η αποστολή της παραγγελίας.
+      Παρακαλούμε δοκιμάστε ξανά.
+    </div>
+
+  </form>
+
+  <div class="success" id="success-message">
+    <h2>Σας ευχαριστούμε!</h2>
+    <p>Η παραγγελία σας στάλθηκε επιτυχώς.</p>
+    <p>Θα επικοινωνήσουμε μαζί σας για την επιβεβαίωσή της.</p>
+    <a href="index.html" class="return-link">ΕΠΙΣΤΡΟΦΗ ΣΤΟ ΚΑΤΑΣΤΗΜΑ</a>
+  </div>
+
 </main>
 
 <footer>
- <h2>BEAUTY FLOWERS</h2>
- <p>By Ταξιαρχούλα Καρολίδη<br>Λουλούδια · Ανθοδέσμες · Συνθέσεις · Δώρα<br>Παραδόσεις σε όλη τη Λέσβο</p>
+  BEAUTY FLOWERS By Ταξιαρχούλα Καρολίδη
+  <br>
+  Λέσβος
 </footer>
 
 <script>
 const CART_KEY = 'beautyFlowersCart';
 
-function getCart() {
- try {
-  const saved = localStorage.getItem(CART_KEY);
-  return saved ? JSON.parse(saved) : [];
- } catch (error) {
-  return [];
- }
+let cart = [];
+
+try {
+  cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+} catch (error) {
+  cart = [];
 }
 
-let cart = getCart();
-let isSubmitting = false;
-
-const photo = id =>
- `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=85`;
-
-function escapeHTML(value) {
- return String(value ?? '').replace(/[&<>"']/g, char => ({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[char]));
-}
-
-function euro(value) {
- return Number(value).toFixed(2).replace('.', ',') + ' €';
-}
+const itemsContainer = document.getElementById('cart-items');
+const totalElement = document.getElementById('cart-total');
+const actionsElement = document.getElementById('cart-actions');
+const form = document.getElementById('order-form');
 
 function saveCart() {
- localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function getPrice(item) {
+  return Number(item.price || 0);
+}
+
+function getQuantity(item) {
+  return Number(item.quantity || 1);
 }
 
 function renderCart() {
- const container = document.getElementById('cart-items');
- const totalBox = document.getElementById('cart-total');
- const form = document.getElementById('order-form');
- const actions = document.getElementById('cart-actions');
+  itemsContainer.innerHTML = '';
 
- if (!cart.length) {
-  container.innerHTML = `
-   <div class="empty">
-    Το καλάθι σας είναι άδειο.<br>
-    Επιλέξτε τα αγαπημένα σας προϊόντα για να συνεχίσετε.
-   </div>`;
-  totalBox.innerHTML = '';
-  actions.style.display = 'none';
-  form.style.display = 'none';
-  return;
- }
+  if (!cart.length) {
+    itemsContainer.innerHTML = `
+      <div class="empty">
+        Το καλάθι σας είναι άδειο.
+        <br>
+        Επιλέξτε τα αγαπημένα σας λουλούδια από το κατάστημά μας.
+      </div>
+    `;
 
- actions.style.display = 'flex';
- form.style.display = 'block';
+    totalElement.textContent = 'Σύνολο: 0,00 €';
+    actionsElement.style.display = 'none';
+    form.style.display = 'none';
+    return;
+  }
 
- container.innerHTML = cart.map(item => `
-  <div class="cart-item">
-   <img src="${photo(item.image)}" alt="${escapeHTML(item.name)}">
-   <div class="item-info">
-    <h3>${escapeHTML(item.name)}</h3>
-    <p>${euro(item.price)} / τεμάχιο</p>
-    <div class="item-value">Αξία: ${euro(Number(item.price) * Number(item.qty))}</div>
-    <button class="remove" type="button" onclick="removeItem(${Number(item.id)})">ΑΦΑΙΡΕΣΗ ΠΡΟΪΟΝΤΟΣ</button>
-   </div>
-   <div class="qty">
-    <button type="button" aria-label="Μείωση ποσότητας" onclick="changeQty(${Number(item.id)},-1)">−</button>
-    <span>${Number(item.qty)}</span>
-    <button type="button" aria-label="Αύξηση ποσότητας" onclick="changeQty(${Number(item.id)},1)">+</button>
-   </div>
-  </div>
- `).join('');
+  actionsElement.style.display = 'flex';
+  form.style.display = 'block';
 
- const total = cart.reduce((sum,item) =>
-  sum + Number(item.price) * Number(item.qty), 0);
+  let total = 0;
 
- totalBox.innerHTML = `
-  <div class="total">Σύνολο προϊόντων: ${euro(total)}</div>
-  <p class="note">Οι τιμές είναι ενδεικτικές. Τα έξοδα παράδοσης δεν περιλαμβάνονται.<br>Η τελική τιμή θα επιβεβαιωθεί από το ανθοπωλείο.</p>
- `;
+  cart.forEach((item, index) => {
+    const price = getPrice(item);
+    const quantity = getQuantity(item);
+    const itemTotal = price * quantity;
+
+    total += itemTotal;
+
+    const image = item.image || item.img || '';
+    const name = item.name || item.title || 'Προϊόν';
+
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+
+    row.innerHTML = `
+      <img src="${image}" alt="${name.replace(/"/g, '&quot;')}">
+      <div class="item-info">
+        <h3>${name}</h3>
+        <p>${price.toFixed(2)} € / τεμάχιο</p>
+
+        <div class="quantity">
+          <button type="button" onclick="changeQuantity(${index}, -1)">−</button>
+          <span>${quantity}</span>
+          <button type="button" onclick="changeQuantity(${index}, 1)">+</button>
+        </div>
+
+        <button type="button" class="remove" onclick="removeItem(${index})">
+          Αφαίρεση προϊόντος
+        </button>
+      </div>
+
+      <div class="item-total">
+        ${itemTotal.toFixed(2)} €
+      </div>
+    `;
+
+    itemsContainer.appendChild(row);
+  });
+
+  totalElement.textContent = 'Σύνολο: ' + total.toFixed(2) + ' €';
 }
 
-function changeQty(id, amount) {
- if (isSubmitting) return;
+function changeQuantity(index, change) {
+  if (!cart[index]) return;
 
- const item = cart.find(p => Number(p.id) === id);
- if (!item) return;
+  cart[index].quantity = getQuantity(cart[index]) + change;
 
- item.qty = Number(item.qty) + amount;
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
+  }
 
- if (item.qty <= 0) {
-  cart = cart.filter(p => Number(p.id) !== id);
- }
-
- saveCart();
- renderCart();
+  saveCart();
+  renderCart();
 }
 
-function removeItem(id) {
- if (isSubmitting) return;
-
- cart = cart.filter(p => Number(p.id) !== id);
- saveCart();
- renderCart();
+function removeItem(index) {
+  cart.splice(index, 1);
+  saveCart();
+  renderCart();
 }
 
 function clearCart() {
- if (isSubmitting || !cart.length) return;
+  if (!cart.length) return;
 
- const confirmed = confirm('Θέλετε σίγουρα να αφαιρέσετε όλα τα προϊόντα από το καλάθι;');
- if (!confirmed) return;
+  const confirmed = confirm('Θέλετε σίγουρα να αδειάσετε το καλάθι;');
 
- cart = [];
- saveCart();
- renderCart();
- window.scrollTo({top:0,behavior:'smooth'});
+  if (!confirmed) return;
+
+  cart = [];
+  saveCart();
+  renderCart();
 }
 
-const dateInput = document.getElementById('delivery-date');
-const today = new Date();
-const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
- .toISOString().split('T')[0];
+form.addEventListener('submit', async function(event) {
+  event.preventDefault();
 
-dateInput.min = localToday;
-
-document.querySelectorAll('input[name="Τρόπος πληρωμής"]').forEach(input => {
- input.addEventListener('change', function() {
-  const bankInfo = document.getElementById('bank-info');
-  bankInfo.classList.toggle('visible', this.value === 'Τραπεζική κατάθεση' && this.checked);
-  if (this.value === 'Μετρητά κατά την παράδοση' && this.checked) {
-   bankInfo.classList.remove('visible');
+  if (!cart.length) {
+    alert('Το καλάθι σας είναι άδειο.');
+    return;
   }
- });
-});
 
-function showStatus(message, type) {
- const status = document.getElementById('form-status');
- status.textContent = message;
- status.className = 'status-message ' + type;
-}
+  const button = document.getElementById('submit-button');
+  const errorMessage = document.getElementById('error-message');
+  const successMessage = document.getElementById('success-message');
 
-function setSubmitting(value) {
- isSubmitting = value;
- const button = document.getElementById('submit-button');
- button.disabled = value;
- button.textContent = value ? 'ΑΠΟΣΤΟΛΗ ΣΕ ΕΞΕΛΙΞΗ...' : 'ΑΠΟΣΤΟΛΗ ΠΑΡΑΓΓΕΛΙΑΣ';
-}
+  errorMessage.style.display = 'none';
 
-document.getElementById('order-form').addEventListener('submit', async function(event) {
- event.preventDefault();
+  const products = cart.map(item => {
+    const name = item.name || item.title || 'Προϊόν';
+    const quantity = getQuantity(item);
+    const price = getPrice(item);
 
- if (isSubmitting) return;
+    return `${name} — ${quantity} τεμ. × ${price.toFixed(2)} €`;
+  }).join('\n');
 
- cart = getCart();
+  const total = cart.reduce((sum, item) => {
+    return sum + getPrice(item) * getQuantity(item);
+  }, 0);
 
- if (!cart.length) {
-  showStatus('Το καλάθι σας είναι άδειο. Προσθέστε πρώτα προϊόντα.', 'error');
-  return;
- }
+  document.getElementById('order-products').value = products;
+  document.getElementById('order-total').value = total.toFixed(2) + ' €';
 
- const total = cart.reduce((sum,item) =>
-  sum + Number(item.price) * Number(item.qty), 0);
-
- const details = cart.map(item =>
-  `${item.name} | Ποσότητα: ${item.qty} | Τιμή τεμαχίου: ${euro(item.price)} | Αξία: ${euro(Number(item.price) * Number(item.qty))}`
- ).join('\n');
-
- document.getElementById('order-details').value = details;
- document.getElementById('order-total').value = euro(total);
-
- const form = this;
- const formData = new FormData(form);
-
- setSubmitting(true);
- showStatus('Η παραγγελία σας αποστέλλεται. Παρακαλούμε περιμένετε...', 'loading');
-
- try {
-  const response = await fetch('https://formsubmit.co/ajax/mesagrosflowers@gmail.com', {
-   method: 'POST',
-   body: formData,
-   headers: {'Accept':'application/json'}
-  });
-
-  let result;
+  button.disabled = true;
+  button.textContent = 'ΑΠΟΣΤΟΛΗ...';
 
   try {
-   result = await response.json();
+    const formData = new FormData(form);
+
+    const response = await fetch(
+      'https://formsubmit.co/ajax/mesagrosflowers@gmail.com',
+      {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      }
+    );
+
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      localStorage.removeItem(CART_KEY);
+      cart = [];
+
+      form.style.display = 'none';
+      itemsContainer.style.display = 'none';
+      totalElement.style.display = 'none';
+      actionsElement.style.display = 'none';
+
+      successMessage.style.display = 'block';
+
+      window.scrollTo({
+        top: successMessage.offsetTop - 30,
+        behavior: 'smooth'
+      });
+    } else {
+      throw new Error('Η αποστολή δεν επιβεβαιώθηκε.');
+    }
+
   } catch (error) {
-   throw new Error('Δεν μπορέσαμε να επιβεβαιώσουμε την αποστολή. Ελέγξτε το email σας πριν δοκιμάσετε ξανά.');
+    errorMessage.style.display = 'block';
+    button.disabled = false;
+    button.textContent = 'ΑΠΟΣΤΟΛΗ ΠΑΡΑΓΓΕΛΙΑΣ';
   }
-
-  if (!response.ok || !(result.success === 'true' || result.success === true)) {
-   throw new Error(result.message || 'Η αποστολή δεν επιβεβαιώθηκε. Παρακαλούμε δοκιμάστε ξανά.');
-  }
-
-  // Το καλάθι καθαρίζεται μόνο μετά από θετική απάντηση του FormSubmit.
-  localStorage.removeItem(CART_KEY);
-  cart = [];
-
-  form.reset();
-  document.getElementById('cart-panel').style.display = 'none';
-  form.style.display = 'none';
-  document.getElementById('success-panel').style.display = 'block';
-
-  window.scrollTo({top:0,behavior:'smooth'});
-
- } catch (error) {
-  showStatus(
-   error.message || 'Παρουσιάστηκε πρόβλημα κατά την αποστολή. Τα προϊόντα παραμένουν στο καλάθι σας. Παρακαλούμε δοκιμάστε ξανά.',
-   'error'
-  );
-  setSubmitting(false);
- }
 });
 
 renderCart();
 </script>
+
 </body>
 </html>
