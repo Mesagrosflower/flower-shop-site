@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fffaf8">
-<meta name="description" content="BEAUTY FLOWERS By Ταξιαρχούλα Καρολίδη. Ανθοδέσμες, λουλούδια, φυτά και ξεχωριστά δώρα σε όλη τη Λέσβο.">
+<meta name="description" content="BEAUTY FLOWERS By Ταξιαρχούλα Καρολίδη. Λουλούδια και δώρα σε όλη τη Λέσβο.">
 <title>BEAUTY FLOWERS | By Ταξιαρχούλα Καρολίδη</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,463 +14,325 @@
 
 <style>
 :root {
-  --pink: #f3e5e3;
-  --rose: #b98586;
-  --gold: #b99b6b;
-  --dark: #493a35;
-  --cream: #fffaf8;
-  --white: #ffffff;
+ --pink:#f3e5e3;
+ --rose:#b98586;
+ --gold:#b99b6b;
+ --dark:#493a35;
+ --cream:#fffaf8;
+ --white:#fff;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+* {box-sizing:border-box;margin:0;padding:0}
+body {font-family:'Montserrat',sans-serif;color:var(--dark);background:white}
+a {text-decoration:none;color:inherit}
+button {font-family:inherit;cursor:pointer}
+.topbar {background:#ad8580;color:white;text-align:center;padding:10px;font-size:10px;letter-spacing:2px}
+header {background:white;position:sticky;top:0;z-index:20;box-shadow:0 2px 15px #0000000a}
+.brand {text-align:center;padding:12px 15px;min-height:210px;display:flex;align-items:center;justify-content:center}
+.brand img {width:330px;max-width:90%;height:auto;object-fit:contain}
+nav {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 23px;padding:14px;border-top:1px solid #f1e9e5}
+nav a,nav button {font-size:10px;letter-spacing:1px;text-transform:uppercase;background:none;border:0;color:var(--dark)}
+nav a:hover,nav button:hover {color:var(--rose)}
+.cart-button {border:1px solid var(--gold);padding:10px 15px!important;color:#80615c!important}
+.hero {min-height:540px;background:linear-gradient(90deg,#28191899,#28191808),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;padding:65px 9%;color:white}
+.hero-content {max-width:560px}
+.eyebrow {color:var(--gold);font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:15px}
+.hero .eyebrow {color:#f5e1c4}
+.hero h1 {font:400 clamp(45px,7vw,76px)/1.05 'Cormorant Garamond',serif;margin-bottom:22px}
+.hero p {font-size:13px;line-height:2;margin-bottom:30px}
+.btn {display:inline-block;padding:15px 28px;background:white;color:#80615c;font-size:10px;letter-spacing:2px;border:0}
+.btn:hover {background:var(--rose);color:white}
+.intro {text-align:center;padding:75px 20px 60px}
+.intro h2,.section-title {font:500 clamp(34px,5vw,48px) 'Cormorant Garamond',serif;color:#755955}
+.intro p {max-width:650px;margin:18px auto 0;font-size:12px;line-height:2;color:#817572}
+.categories {padding:20px 6% 80px;background:var(--cream)}
+.section-heading {text-align:center;padding:40px 10px}
+.category-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1250px;margin:auto}
+.category-card {background:white;overflow:hidden;text-align:center;transition:.3s}
+.category-card:hover {transform:translateY(-5px);box-shadow:0 12px 30px #50322818}
+.category-card img {width:100%;height:280px;object-fit:cover;display:block}
+.category-card .card-text {padding:19px 8px 22px}
+.category-card h3 {font:500 27px 'Cormorant Garamond',serif;color:#755955}
+.category-card span {display:block;font-size:9px;letter-spacing:2px;color:var(--gold);margin-top:7px}
+.products-section {display:none;padding:55px 6% 80px;min-height:500px;background:var(--cream)}
+.products-section.active {display:block}
+.products-header {text-align:center;margin-bottom:35px}
+.products-header h2 {font:500 45px 'Cormorant Garamond',serif;color:#755955}
+.products-header p {font-size:11px;color:#877975;margin-top:8px}
+.back-btn {border:1px solid var(--gold);background:transparent;color:#80615c;padding:11px 20px;font-size:10px;letter-spacing:1px;margin-bottom:30px}
+.product-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1250px;margin:auto}
+.product-card {background:white;text-align:center;padding-bottom:22px;overflow:hidden}
+.product-card img {width:100%;height:300px;object-fit:cover;display:block}
+.product-card h3 {font:500 25px 'Cormorant Garamond',serif;color:#755955;margin:16px 8px 5px}
+.product-card p {font-size:11px;color:#95847e;margin:5px 8px}
+.price {font-size:15px;font-weight:600;color:#9e7771;margin:13px}
+.add-btn {background:#80615c;color:white;border:0;padding:12px 22px;font-size:10px;letter-spacing:1px}
+.add-btn:hover {background:var(--gold)}
+.cart-section {display:none;padding:55px 6%;background:var(--cream);min-height:500px}
+.cart-section.active {display:block}
+.cart-section h2 {font:500 42px 'Cormorant Garamond',serif;color:#755955;text-align:center;margin-bottom:30px}
+.cart-content {max-width:800px;margin:auto;background:white;padding:25px}
+.cart-item {display:flex;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #eee}
+.cart-item img {width:75px;height:75px;object-fit:cover}
+.cart-item-info {flex:1}
+.cart-item-info h3 {font:500 20px 'Cormorant Garamond',serif}
+.cart-item-info p {font-size:12px;margin-top:5px}
+.qty-controls {display:flex;align-items:center;gap:10px}
+.qty-controls button {width:27px;height:27px;border:1px solid #ddc9b9;background:white;color:#755955}
+.remove-btn {border:0;background:none;color:#b98586;font-size:11px;margin-top:6px}
+.cart-total {text-align:right;padding:25px 0;font-size:18px;font-weight:600}
+.empty-cart {text-align:center;padding:35px;color:#877975;font-size:13px}
+.banner {padding:80px 20px;text-align:center;background:#f5e9e7}
+.banner h2 {font:500 45px 'Cormorant Garamond',serif;color:#755955;margin-bottom:15px}
+.banner p {font-size:12px;color:#806f69;margin-bottom:25px}
+.banner .btn {background:#80615c;color:white}
+footer {background:#382f2e;color:white;padding:50px 20px 25px;text-align:center}
+footer h2 {font:400 36px 'Cormorant Garamond',serif;letter-spacing:5px}
+footer .owner {color:#d3b88a;font:19px 'Cormorant Garamond',serif;margin-top:5px}
+.footer-info {font-size:10px;color:#d8c9c4;line-height:2.2;margin:25px auto}
+.copyright {border-top:1px solid #5b4b47;padding-top:20px;font-size:9px;color:#c2b3ad;letter-spacing:1px}
+@media(max-width:800px) {
+ .category-grid,.product-grid {grid-template-columns:repeat(2,1fr)}
+ .category-card img {height:230px}
+ .product-card img {height:240px}
+ nav {gap:13px}
 }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'Montserrat', sans-serif;
-  color: var(--dark);
-  background: white;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-.topbar {
-  background: #ad8580;
-  color: white;
-  text-align: center;
-  padding: 10px;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-header {
-  background: rgba(255,255,255,.98);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  box-shadow: 0 2px 15px rgba(0,0,0,.04);
-}
-
-.brand {
-  text-align: center;
-  padding: 12px 15px 15px;
-  min-height: 225px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.brand img {
-  display: block;
-  width: 330px;
-  max-width: 90%;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  padding: 14px 15px 18px;
-  border-top: 1px solid #f1e9e5;
-}
-
-nav a {
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  transition: color .2s;
-}
-
-nav a:hover { color: var(--rose); }
-
-.hero {
-  min-height: 570px;
-  background:
-    linear-gradient(90deg, rgba(40,25,24,.56), rgba(40,25,24,.08)),
-    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=85') center 45%/cover;
-  display: flex;
-  align-items: center;
-  padding: 70px 9%;
-  color: white;
-}
-
-.hero-content { max-width: 560px; }
-
-.hero .small {
-  letter-spacing: 5px;
-  font-size: 11px;
-  margin-bottom: 20px;
-}
-
-.hero h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(45px, 7vw, 76px);
-  font-weight: 400;
-  line-height: 1.05;
-  margin-bottom: 22px;
-}
-
-.hero p {
-  font-size: 13px;
-  line-height: 2;
-  max-width: 440px;
-  margin-bottom: 30px;
-}
-
-.btn {
-  display: inline-block;
-  padding: 15px 30px;
-  background: white;
-  color: #80615c;
-  font-size: 10px;
-  letter-spacing: 2px;
-  transition: .3s;
-}
-
-.btn:hover {
-  background: var(--rose);
-  color: white;
-}
-
-.intro {
-  text-align: center;
-  padding: 85px 20px 55px;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
-}
-
-.intro h2,
-.section-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(34px, 5vw, 48px);
-  font-weight: 500;
-  color: #755955;
-}
-
-.intro p {
-  max-width: 620px;
-  margin: 18px auto 0;
-  font-size: 12px;
-  line-height: 2;
-  color: #817572;
-}
-
-.categories {
-  padding: 15px 6% 85px;
-  background: var(--cream);
-}
-
-.section-heading {
-  text-align: center;
-  padding: 50px 10px 38px;
-}
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 27px;
-  max-width: 1250px;
-  margin: auto;
-}
-
-.category-card {
-  background: white;
-  overflow: hidden;
-  text-align: center;
-  transition: transform .3s, box-shadow .3s;
-}
-
-.category-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(80,50,40,.10);
-}
-
-.category-card img {
-  display: block;
-  width: 100%;
-  height: 290px;
-  object-fit: cover;
-  transition: transform .5s;
-}
-
-.category-card:hover img { transform: scale(1.04); }
-
-.category-card .card-text {
-  padding: 20px 10px 23px;
-}
-
-.category-card h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 26px;
-  font-weight: 500;
-  color: #755955;
-}
-
-.category-card span {
-  display: block;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: var(--gold);
-  margin-top: 8px;
-}
-
-.banner {
-  padding: 90px 20px;
-  text-align: center;
-  background: #f5e9e7;
-}
-
-.banner h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(35px, 5vw, 52px);
-  font-weight: 500;
-  color: #755955;
-  margin-bottom: 15px;
-}
-
-.banner p {
-  font-size: 12px;
-  line-height: 2;
-  color: #806f69;
-  margin-bottom: 25px;
-}
-
-.banner .btn {
-  background: #80615c;
-  color: white;
-}
-
-.banner .btn:hover { background: var(--gold); }
-
-footer {
-  background: #382f2e;
-  color: white;
-  padding: 55px 20px 25px;
-  text-align: center;
-}
-
-footer h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 37px;
-  font-weight: 400;
-  letter-spacing: 5px;
-}
-
-footer .owner {
-  color: #d3b88a;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 19px;
-  margin-top: 5px;
-}
-
-footer .footer-info {
-  font-size: 10px;
-  color: #d8c9c4;
-  line-height: 2.2;
-  margin: 25px auto;
-}
-
-footer .copyright {
-  border-top: 1px solid #5b4b47;
-  padding-top: 20px;
-  font-size: 9px;
-  color: #c2b3ad;
-  letter-spacing: 1px;
-}
-
-@media(max-width: 800px) {
-  nav { gap: 14px 17px; }
-
-  .category-grid { grid-template-columns: repeat(2, 1fr); }
-
-  .category-card img { height: 240px; }
-
-  .hero { min-height: 490px; }
-}
-
-@media(max-width: 500px) {
-  .brand {
-    min-height: 175px;
-    padding: 10px 8px;
-  }
-
-  .brand img {
-    width: 240px;
-    max-width: 90%;
-  }
-
-  nav {
-    gap: 13px 12px;
-    padding: 13px 9px;
-  }
-
-  nav a { font-size: 9px; }
-
-  .hero {
-    min-height: 470px;
-    padding: 45px 7%;
-  }
-
-  .hero h2 { font-size: 49px; }
-
-  .intro { padding: 60px 20px 40px; }
-
-  .categories { padding: 10px 4% 55px; }
-
-  .category-grid { gap: 12px; }
-
-  .category-card img { height: 175px; }
-
-  .category-card h3 { font-size: 21px; }
-
-  .category-card .card-text { padding: 13px 5px 16px; }
+@media(max-width:500px) {
+ .brand {min-height:175px}
+ .brand img {width:240px}
+ nav {gap:12px 13px;padding:13px 8px}
+ nav a,nav button {font-size:9px}
+ .hero {min-height:440px;padding:40px 7%}
+ .hero h1 {font-size:49px}
+ .category-grid,.product-grid {gap:12px}
+ .category-card img {height:165px}
+ .category-card h3 {font-size:21px}
+ .category-card .card-text {padding:13px 4px}
+ .product-card img {height:165px}
+ .product-card h3 {font-size:20px}
+ .product-card .add-btn {padding:10px 9px;font-size:9px}
+ .products-section {padding:35px 4%}
+ .products-header h2 {font-size:36px}
+ .cart-content {padding:12px}
+ .cart-item {gap:8px}
+ .cart-item img {width:55px;height:55px}
+ .qty-controls {gap:5px}
 }
 </style>
 </head>
 
 <body>
-
-<div class="topbar">
-  ΑΝΘΟΔΕΣΜΕΣ & ΔΩΡΑ ΜΕ ΠΑΡΑΔΟΣΗ ΣΕ ΟΛΗ ΤΗ ΛΕΣΒΟ
-</div>
+<div class="topbar">ΑΝΘΟΔΕΣΜΕΣ & ΔΩΡΑ ΜΕ ΠΑΡΑΔΟΣΗ ΣΕ ΟΛΗ ΤΗ ΛΕΣΒΟ</div>
 
 <header>
-  <div class="brand">
-    <img src="logo.png" alt="BEAUTY FLOWERS By Ταξιαρχούλα Καρολίδη">
-  </div>
-
-  <nav>
-    <a href="#arxiki">Αρχική</a>
-    <a href="#christmas">Χριστούγεννα</a>
-    <a href="#mpouketa">Μπουκέτα</a>
-    <a href="#syntheσεις">Συνθέσεις</a>
-    <a href="#gennisi">Γέννηση</a>
-    <a href="#fyta">Φυτά</a>
-    <a href="#rose-bears">Rose Bears</a>
-    <a href="#forever-roses">Forever Roses</a>
-    <a href="#syllypitiria">Συλλυπητήρια</a>
-    <a href="#kosmimata">Ασημένια κοσμήματα</a>
-  </nav>
+ <div class="brand">
+  <img src="logo.png" alt="BEAUTY FLOWERS By Ταξιαρχούλα Καρολίδη">
+ </div>
+ <nav>
+  <a href="#" onclick="showHome();return false">Αρχική</a>
+  <button onclick="showCategory('christmas')">Χριστούγεννα</button>
+  <button onclick="showCategory('bouquets')">Μπουκέτα</button>
+  <button onclick="showCategory('arrangements')">Συνθέσεις</button>
+  <button onclick="showCategory('birth')">Γέννηση</button>
+  <button onclick="showCategory('plants')">Φυτά</button>
+  <button onclick="showCategory('bears')">Rose Bears</button>
+  <button onclick="showCategory('forever')">Forever Roses</button>
+  <button onclick="showCategory('sympathy')">Συλλυπητήρια</button>
+  <button onclick="showCategory('jewelry')">Ασημένια κοσμήματα</button>
+  <button class="cart-button" onclick="showCart()">Καλάθι (<span id="cart-count">0</span>)</button>
+ </nav>
 </header>
 
 <main>
-
-<section class="hero" id="arxiki">
+<div id="home-view">
+ <section class="hero">
   <div class="hero-content">
-    <div class="small">BEAUTY FLOWERS · LESVOS</div>
-    <h2>Η ομορφιά των λουλουδιών, σε κάθε στιγμή.</h2>
-    <p>
-      Ανακαλύψτε μοναδικές ανθοδέσμες, εντυπωσιακές συνθέσεις
-      και ξεχωριστά δώρα που εκφράζουν όσα νιώθετε.
-    </p>
-    <a class="btn" href="#categories">ΑΝΑΚΑΛΥΨΤΕ ΤΗ ΣΥΛΛΟΓΗ</a>
+   <div class="eyebrow">BEAUTY FLOWERS · LESVOS</div>
+   <h1>Η ομορφιά των λουλουδιών, σε κάθε στιγμή.</h1>
+   <p>Ανακαλύψτε μοναδικές ανθοδέσμες, εντυπωσιακές συνθέσεις και ξεχωριστά δώρα που εκφράζουν όσα νιώθετε.</p>
+   <a class="btn" href="#categories">ΑΝΑΚΑΛΥΨΤΕ ΤΗ ΣΥΛΛΟΓΗ</a>
   </div>
-</section>
+ </section>
 
-<section class="intro">
+ <section class="intro">
   <div class="eyebrow">WELCOME TO BEAUTY FLOWERS</div>
   <h2>Λουλούδια γεμάτα συναίσθημα</h2>
-  <p>
-    Κάθε λουλούδι έχει τη δική του ιστορία.
-    Δημιουργούμε όμορφες στιγμές με ξεχωριστές ανθοδέσμες,
-    κομψές συνθέσεις και δώρα για κάθε περίσταση.
-  </p>
-</section>
+  <p>Κάθε λουλούδι έχει τη δική του ιστορία. Δημιουργούμε όμορφες στιγμές με ξεχωριστές ανθοδέσμες, κομψές συνθέσεις και δώρα για κάθε περίσταση.</p>
+ </section>
 
-<section class="categories" id="categories">
+ <section class="categories" id="categories">
   <div class="section-heading">
-    <div class="eyebrow">DISCOVER OUR COLLECTION</div>
-    <h2 class="section-title">Οι συλλογές μας</h2>
+   <div class="eyebrow">DISCOVER OUR COLLECTION</div>
+   <h2 class="section-title">Οι συλλογές μας</h2>
   </div>
+  <div class="category-grid" id="category-grid"></div>
+ </section>
 
-  <div class="category-grid">
-
-    <a class="category-card" id="christmas" href="#christmas">
-      <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80" alt="Χριστουγεννιάτικη διακόσμηση">
-      <div class="card-text"><h3>Χριστούγεννα</h3><span>CHRISTMAS COLLECTION</span></div>
-    </a>
-
-    <a class="category-card" id="mpouketa" href="#mpouketa">
-      <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80" alt="Ανθοδέσμη λουλουδιών">
-      <div class="card-text"><h3>Μπουκέτα</h3><span>FLOWER BOUQUETS</span></div>
-    </a>
-
-    <a class="category-card" id="syntheσεις" href="#syntheσεις">
-      <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=800&q=80" alt="Ανθική σύνθεση">
-      <div class="card-text"><h3>Συνθέσεις</h3><span>FLOWER ARRANGEMENTS</span></div>
-    </a>
-
-    <a class="category-card" id="gennisi" href="#gennisi">
-      <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80" alt="Δώρο γέννησης">
-      <div class="card-text"><h3>Γέννηση</h3><span>NEW BABY GIFTS</span></div>
-    </a>
-
-    <a class="category-card" id="fyta" href="#fyta">
-      <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80" alt="Φυτά εσωτερικού χώρου">
-      <div class="card-text"><h3>Φυτά</h3><span>PLANTS</span></div>
-    </a>
-
-    <a class="category-card" id="rose-bears" href="#rose-bears">
-      <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80" alt="Rose Bear δώρο">
-      <div class="card-text"><h3>Rose Bears</h3><span>UNIQUE GIFTS</span></div>
-    </a>
-
-    <a class="category-card" id="forever-roses" href="#forever-roses">
-      <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=800&q=80" alt="Forever Roses">
-      <div class="card-text"><h3>Forever Roses</h3><span>ETERNAL BEAUTY</span></div>
-    </a>
-
-    <a class="category-card" id="syllypitiria" href="#syllypitiria">
-      <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80" alt="Λευκά λουλούδια">
-      <div class="card-text"><h3>Συλλυπητήρια</h3><span>SYMPATHY FLOWERS</span></div>
-    </a>
-
-    <a class="category-card" id="kosmimata" href="#kosmimata">
-      <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80" alt="Ασημένια κοσμήματα">
-      <div class="card-text"><h3>Ασημένια κοσμήματα</h3><span>SILVER JEWELLERY</span></div>
-    </a>
-
-  </div>
-</section>
-
-<section class="banner">
+ <section class="banner">
   <div class="eyebrow">SPECIAL MOMENTS DESERVE SPECIAL FLOWERS</div>
   <h2>Κάθε περίσταση αξίζει κάτι ξεχωριστό</h2>
   <p>Χαρίστε λουλούδια. Χαρίστε συναισθήματα.</p>
-  <a class="btn" href="#categories">ΕΞΕΡΕΥΝΗΣΤΕ ΤΙΣ ΣΥΛΛΟΓΕΣ</a>
+  <button class="btn" onclick="showCategory('bouquets')">ΕΞΕΡΕΥΝΗΣΤΕ ΤΙΣ ΣΥΛΛΟΓΕΣ</button>
+ </section>
+</div>
+
+<section class="products-section" id="products-view">
+ <button class="back-btn" onclick="showHome()">← ΕΠΙΣΤΡΟΦΗ ΣΤΙΣ ΚΑΤΗΓΟΡΙΕΣ</button>
+ <div class="products-header">
+  <div class="eyebrow">BEAUTY FLOWERS COLLECTION</div>
+  <h2 id="category-title"></h2>
+  <p>Ανακαλύψτε τη συλλογή μας</p>
+ </div>
+ <div class="product-grid" id="product-grid"></div>
 </section>
 
+<section class="cart-section" id="cart-view">
+ <button class="back-btn" onclick="showHome()">← ΣΥΝΕΧΙΣΗ ΑΓΟΡΩΝ</button>
+ <h2>Το καλάθι μου</h2>
+ <div class="cart-content" id="cart-content"></div>
+</section>
 </main>
 
 <footer>
-  <h2>BEAUTY FLOWERS</h2>
-  <div class="owner">By Ταξιαρχούλα Καρολίδη</div>
-  <div class="footer-info">
-    Λουλούδια · Ανθοδέσμες · Συνθέσεις · Δώρα<br>
-    Παραδόσεις σε όλη τη Λέσβο
-  </div>
-  <div class="copyright">
-    © 2026 BEAUTY FLOWERS. ALL RIGHTS RESERVED.
-  </div>
+ <h2>BEAUTY FLOWERS</h2>
+ <div class="owner">By Ταξιαρχούλα Καρολίδη</div>
+ <div class="footer-info">Λουλούδια · Ανθοδέσμες · Συνθέσεις · Δώρα<br>Παραδόσεις σε όλη τη Λέσβο</div>
+ <div class="copyright">© 2026 BEAUTY FLOWERS. ALL RIGHTS RESERVED.</div>
 </footer>
 
+<script>
+const categories = [
+ {id:'christmas',name:'Χριστούγεννα',english:'CHRISTMAS COLLECTION',image:'photo-1512389142860-9c449e58a543'},
+ {id:'bouquets',name:'Μπουκέτα',english:'FLOWER BOUQUETS',image:'photo-1520763185298-1b434c919102'},
+ {id:'arrangements',name:'Συνθέσεις',english:'FLOWER ARRANGEMENTS',image:'photo-1494972308805-463bc619d34e'},
+ {id:'birth',name:'Γέννηση',english:'NEW BABY GIFTS',image:'photo-1519689680058-324335c77eba'},
+ {id:'plants',name:'Φυτά',english:'PLANTS',image:'photo-1485955900006-10f4d324d411'},
+ {id:'bears',name:'Rose Bears',english:'UNIQUE GIFTS',image:'photo-1518895949257-7621c3c786d7'},
+ {id:'forever',name:'Forever Roses',english:'ETERNAL BEAUTY',image:'photo-1494972308805-463bc619d34e'},
+ {id:'sympathy',name:'Συλλυπητήρια',english:'SYMPATHY FLOWERS',image:'photo-1508610048659-a06b669e3321'},
+ {id:'jewelry',name:'Ασημένια κοσμήματα',english:'SILVER JEWELLERY',image:'photo-1611652022419-a9419f74343d'}
+];
+
+const products = [
+ {id:1,cat:'christmas',name:'Χριστουγεννιάτικη σύνθεση',price:35,image:'photo-1512389142860-9c449e58a543'},
+ {id:2,cat:'christmas',name:'Γιορτινό μπουκέτο',price:29,image:'photo-1513278974582-3e1b4a4fa21e'},
+ {id:3,cat:'bouquets',name:'Ρομαντικό μπουκέτο',price:35,image:'photo-1520763185298-1b434c919102'},
+ {id:4,cat:'bouquets',name:'Μπουκέτο με ροζ τριαντάφυλλα',price:42,image:'photo-1494972308805-463bc619d34e'},
+ {id:5,cat:'arrangements',name:'Κομψή ανθοσύνθεση',price:45,image:'photo-1490750967868-88aa4486c946'},
+ {id:6,cat:'arrangements',name:'Σύνθεση σε κουτί',price:50,image:'photo-1494972308805-463bc619d34e'},
+ {id:7,cat:'birth',name:'Καλωσόρισες μωράκι',price:38,image:'photo-1519689680058-324335c77eba'},
+ {id:8,cat:'birth',name:'Ροζ δώρο γέννησης',price:45,image:'photo-1490750967868-88aa4486c946'},
+ {id:9,cat:'plants',name:'Πράσινο φυτό εσωτερικού χώρου',price:25,image:'photo-1485955900006-10f4d324d411'},
+ {id:10,cat:'plants',name:'Διακοσμητικό φυτό',price:32,image:'photo-1501004318641-b39e6451bec6'},
+ {id:11,cat:'bears',name:'Pink Rose Bear',price:40,image:'photo-1518895949257-7621c3c786d7'},
+ {id:12,cat:'bears',name:'Luxury Rose Bear',price:55,image:'photo-1490750967868-88aa4486c946'},
+ {id:13,cat:'forever',name:'Forever Pink Roses',price:65,image:'photo-1494972308805-463bc619d34e'},
+ {id:14,cat:'forever',name:'Forever Rose Gift',price:75,image:'photo-1490750967868-88aa4486c946'},
+ {id:15,cat:'sympathy',name:'Λευκή σύνθεση',price:40,image:'photo-1508610048659-a06b669e3321'},
+ {id:16,cat:'sympathy',name:'Ανθοδέσμη συλλυπητηρίων',price:45,image:'photo-1490750967868-88aa4486c946'},
+ {id:17,cat:'jewelry',name:'Ασημένιο κολιέ',price:35,image:'photo-1611652022419-a9419f74343d'},
+ {id:18,cat:'jewelry',name:'Ασημένια σκουλαρίκια',price:29,image:'photo-1617038220319-276d3cfab638'}
+];
+
+const photo = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=85`;
+let cart = [];
+
+function renderCategories() {
+ document.getElementById('category-grid').innerHTML = categories.map(c=>`
+ <a href="#" class="category-card" onclick="showCategory('${c.id}');return false">
+  <img src="${photo(c.image)}" alt="${c.name}">
+  <div class="card-text"><h3>${c.name}</h3><span>${c.english}</span></div>
+ </a>`).join('');
+}
+
+function showHome() {
+ document.getElementById('home-view').style.display='block';
+ document.getElementById('products-view').classList.remove('active');
+ document.getElementById('cart-view').classList.remove('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showCategory(id) {
+ const category=categories.find(c=>c.id===id);
+ if(!category)return;
+ document.getElementById('home-view').style.display='none';
+ document.getElementById('cart-view').classList.remove('active');
+ document.getElementById('products-view').classList.add('active');
+ document.getElementById('category-title').textContent=category.name;
+ const list=products.filter(p=>p.cat===id);
+ document.getElementById('product-grid').innerHTML=list.map(p=>`
+ <article class="product-card">
+  <img src="${photo(p.image)}" alt="${p.name}">
+  <h3>${p.name}</h3>
+  <p>Ενδεικτικό προϊόν</p>
+  <div class="price">${p.price.toFixed(2).replace('.',',')} €</div>
+  <button class="add-btn" onclick="addToCart(${p.id})">ΠΡΟΣΘΗΚΗ ΣΤΟ ΚΑΛΑΘΙ</button>
+ </article>`).join('');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function addToCart(id) {
+ const p=products.find(x=>x.id===id);
+ const existing=cart.find(x=>x.id===id);
+ if(existing)existing.qty++;
+ else cart.push({...p,qty:1});
+ updateCartCount();
+ alert('Το προϊόν προστέθηκε στο καλάθι!');
+}
+
+function updateCartCount() {
+ document.getElementById('cart-count').textContent=cart.reduce((sum,p)=>sum+p.qty,0);
+}
+
+function showCart() {
+ document.getElementById('home-view').style.display='none';
+ document.getElementById('products-view').classList.remove('active');
+ document.getElementById('cart-view').classList.add('active');
+ renderCart();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function changeQty(id,amount) {
+ const p=cart.find(x=>x.id===id);
+ if(!p)return;
+ p.qty+=amount;
+ if(p.qty<=0)cart=cart.filter(x=>x.id!==id);
+ updateCartCount();
+ renderCart();
+}
+
+function removeItem(id) {
+ cart=cart.filter(x=>x.id!==id);
+ updateCartCount();
+ renderCart();
+}
+
+function renderCart() {
+ const content=document.getElementById('cart-content');
+ if(!cart.length) {
+  content.innerHTML='<div class="empty-cart">Το καλάθι σας είναι άδειο.<br><br>Επιλέξτε τα αγαπημένα σας προϊόντα!</div>';
+  return;
+ }
+ const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
+ content.innerHTML=cart.map(p=>`
+ <div class="cart-item">
+  <img src="${photo(p.image)}" alt="${p.name}">
+  <div class="cart-item-info">
+   <h3>${p.name}</h3>
+   <p>${p.price.toFixed(2).replace('.',',')} € / τεμάχιο</p>
+   <button class="remove-btn" onclick="removeItem(${p.id})">Αφαίρεση</button>
+  </div>
+  <div class="qty-controls">
+   <button onclick="changeQty(${p.id},-1)">−</button>
+   <span>${p.qty}</span>
+   <button onclick="changeQty(${p.id},1)">+</button>
+  </div>
+ </div>`).join('')+
+ `<div class="cart-total">Σύνολο: ${total.toFixed(2).replace('.',',')} €</div>
+ <p style="font-size:11px;color:#927f77;text-align:right">Οι τιμές είναι ενδεικτικές. Δεν περιλαμβάνονται έξοδα παράδοσης.</p>`;
+}
+
+renderCategories();
+</script>
 </body>
 </html>
