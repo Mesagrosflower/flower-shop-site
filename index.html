@@ -34,6 +34,8 @@ nav {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:1
 nav a,nav button {font-size:10px;letter-spacing:1px;text-transform:uppercase;background:none;border:0;color:var(--dark)}
 nav a:hover,nav button:hover {color:var(--rose)}
 .cart-button {border:1px solid var(--gold);padding:10px 15px!important;color:#80615c!important}
+.floating-cart {position:fixed;right:22px;bottom:22px;z-index:1000;background:#80615c;color:white;border:1px solid var(--gold);padding:14px 18px;border-radius:30px;box-shadow:0 4px 16px #00000030;font-size:12px;letter-spacing:1px}
+.floating-cart:hover {background:var(--gold)}
 .hero {min-height:540px;background:linear-gradient(90deg,#28191899,#28191808),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;padding:65px 9%;color:white}
 .hero-content {max-width:560px}
 .eyebrow {color:var(--gold);font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:15px}
@@ -169,6 +171,8 @@ footer .owner {color:#d3b88a;font:19px 'Cormorant Garamond',serif;margin-top:5px
 </section>
 </main>
 
+<button class="floating-cart" onclick="showCart()" aria-label="Άνοιγμα καλαθιού">🛒 Καλάθι (<span id="floating-cart-count">0</span>)</button>
+
 <footer>
  <h2>BEAUTY FLOWERS</h2>
  <div class="owner">By Ταξιαρχούλα Καρολίδη</div>
@@ -281,6 +285,7 @@ function addToCart(id) {
 function updateCartCount() {
  const count = cart.reduce((sum,p)=>sum+Number(p.qty),0);
  document.getElementById('cart-count').textContent=count;
+ document.getElementById('floating-cart-count').textContent=count;
 }
 
 function showCart() {
