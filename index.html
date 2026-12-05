@@ -9,6 +9,7 @@
 <title>BEAUTY FLOWERS | By Ταξιαρχούλα Καρολίδη</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
@@ -59,15 +60,18 @@ header {
 
 .brand {
   text-align: center;
-  padding: 10px 15px;
+  padding: 12px 15px 15px;
+  min-height: 225px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .brand img {
   display: block;
-  width: 205px;
-  max-width: 75%;
+  width: 330px;
+  max-width: 90%;
   height: auto;
-  max-height: 145px;
   object-fit: contain;
   margin: 0 auto;
 }
@@ -78,7 +82,7 @@ nav {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 24px;
-  padding: 13px 15px 17px;
+  padding: 14px 15px 18px;
   border-top: 1px solid #f1e9e5;
 }
 
@@ -89,9 +93,7 @@ nav a {
   transition: color .2s;
 }
 
-nav a:hover {
-  color: var(--rose);
-}
+nav a:hover { color: var(--rose); }
 
 .hero {
   min-height: 570px;
@@ -104,9 +106,7 @@ nav a:hover {
   color: white;
 }
 
-.hero-content {
-  max-width: 560px;
-}
+.hero-content { max-width: 560px; }
 
 .hero .small {
   letter-spacing: 5px;
@@ -211,9 +211,7 @@ nav a:hover {
   transition: transform .5s;
 }
 
-.category-card:hover img {
-  transform: scale(1.04);
-}
+.category-card:hover img { transform: scale(1.04); }
 
 .category-card .card-text {
   padding: 20px 10px 23px;
@@ -260,9 +258,7 @@ nav a:hover {
   color: white;
 }
 
-.banner .btn:hover {
-  background: var(--gold);
-}
+.banner .btn:hover { background: var(--gold); }
 
 footer {
   background: #382f2e;
@@ -301,31 +297,24 @@ footer .copyright {
 }
 
 @media(max-width: 800px) {
-  nav {
-    gap: 14px 17px;
-  }
+  nav { gap: 14px 17px; }
 
-  .category-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
 
-  .category-card img {
-    height: 240px;
-  }
+  .category-card img { height: 240px; }
 
-  .hero {
-    min-height: 490px;
-  }
+  .hero { min-height: 490px; }
 }
 
 @media(max-width: 500px) {
   .brand {
-    padding: 8px 8px;
+    min-height: 175px;
+    padding: 10px 8px;
   }
 
   .brand img {
-    width: 165px;
-    max-height: 120px;
+    width: 240px;
+    max-width: 90%;
   }
 
   nav {
@@ -333,42 +322,26 @@ footer .copyright {
     padding: 13px 9px;
   }
 
-  nav a {
-    font-size: 9px;
-  }
+  nav a { font-size: 9px; }
 
   .hero {
     min-height: 470px;
     padding: 45px 7%;
   }
 
-  .hero h2 {
-    font-size: 49px;
-  }
+  .hero h2 { font-size: 49px; }
 
-  .intro {
-    padding: 60px 20px 40px;
-  }
+  .intro { padding: 60px 20px 40px; }
 
-  .categories {
-    padding: 10px 4% 55px;
-  }
+  .categories { padding: 10px 4% 55px; }
 
-  .category-grid {
-    gap: 12px;
-  }
+  .category-grid { gap: 12px; }
 
-  .category-card img {
-    height: 175px;
-  }
+  .category-card img { height: 175px; }
 
-  .category-card h3 {
-    font-size: 21px;
-  }
+  .category-card h3 { font-size: 21px; }
 
-  .category-card .card-text {
-    padding: 13px 5px 16px;
-  }
+  .category-card .card-text { padding: 13px 5px 16px; }
 }
 </style>
 </head>
