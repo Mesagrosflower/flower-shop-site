@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fffaf9">
+<meta name="description" content="BEAUTY FLOWERS By Ταξιαρχούλα Καρολίδη. Ανθοδέσμες, λουλούδια, φυτά και ξεχωριστά δώρα σε όλη τη Λέσβο.">
+<title>BEAUTY FLOWERS | By Ταξιαρχούλα Καρολίδη</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f5e5e5;
+  --rose: #bd8588;
+  --gold: #b69a69;
+  --dark: #38302e;
+  --cream: #fffaf8;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--dark);
+  background: var(--white);
+}
+
+a { text-decoration: none; color: inherit; }
+
+.topbar {
+  background: #ad8580;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+header {
+  background: rgba(255,255,255,.97);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 15px rgba(0,0,0,.04);
+}
+
+.brand {
+  text-align: center;
+  padding: 22px 15px 15px;
+}
+
+.brand h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: 7px;
+  font-weight: 500;
+  color: #80615c;
+}
+
+.brand p {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 25px;
+  padding: 14px 15px 19px;
+  border-top: 1px solid #f4eeee;
+}
+
+nav a {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color .2s;
+}
+
+nav a:hover { color: var(--rose); }
+
+.hero {
+  min-height: 570px;
+  background:
+    linear-gradient(90deg, rgba(28,20,19,.58), rgba(28,20,19,.06)),
+    url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=85') center 45%/cover;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  color: white;
+}
+
+.hero-content { max-width: 550px; }
+
+.hero .small {
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+.hero h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px, 7vw, 76px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  font-size: 13px;
+  line-height: 2;
+  max-width: 440px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 30px;
+  background: white;
+  color: #80615c;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: var(--rose);
+  color: white;
+}
+
+.intro {
+  text-align: center;
+  padding: 85px 20px 55px;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.intro h2, .section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 500;
+  color: #755955;
+}
+
+.intro p {
+  max-width: 620px;
+  margin: 18px auto 0;
+  font-size: 12px;
+  line-height: 2;
+  color: #817572;
+}
+
+.categories {
+  padding: 15px 6% 85px;
+  background: var(--cream);
+}
+
+.section-heading {
+  text-align: center;
+  padding: 50px 10px 38px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 27px;
+  max-width: 1250px;
+  margin: auto;
+}
+
+.category-card {
+  background: white;
+  overflow: hidden;
+  text-align: center;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(80,50,40,.10);
+}
+
+.category-card img {
+  display: block;
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.category-card:hover img { transform: scale(1.04); }
+
+.category-card .card-text {
+  padding: 20px 10px 23px;
+}
+
+.category-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: #755955;
+}
+
+.category-card span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-top: 8px;
+}
+
+.banner {
+  padding: 90px 20px;
+  text-align: center;
+  background: #f5e9e7;
+}
+
+.banner h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(35px, 5vw, 52px);
+  font-weight: 500;
+  color: #755955;
+  margin-bottom: 15px;
+}
+
+.banner p {
+  font-size: 12px;
+  line-height: 2;
+  color: #806f69;
+  margin-bottom: 25px;
+}
+
+.banner .btn {
+  background: #80615c;
+  color: white;
+}
+
+.banner .btn:hover {
+  background: var(--gold);
+}
+
+footer {
+  background: #382f2e;
+  color: white;
+  padding: 55px 20px 25px;
+  text-align: center;
+}
+
+footer h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 37px;
+  font-weight: 400;
+  letter-spacing: 5px;
+}
+
+footer .owner {
+  color: #d3b88a;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  margin-top: 5px;
+}
+
+footer .footer-info {
+  font-size: 10px;
+  color: #d8c9c4;
+  line-height: 2.2;
+  margin: 25px auto;
+}
+
+footer .copyright {
+  border-top: 1px solid #5b4b47;
+  padding-top: 20px;
+  font-size: 9px;
+  color: #c2b3ad;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 800px) {
+  nav { gap: 14px 17px; }
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+  .category-card img { height: 240px; }
+  .hero { min-height: 490px; }
+}
+
+@media(max-width: 500px) {
+  .brand { padding: 18px 8px 12px; }
+  .brand h1 { font-size: 29px; letter-spacing: 4px; }
+  .brand p { font-size: 16px; }
+  nav { gap: 14px 13px; padding: 14px 10px; }
+  nav a { font-size: 9px; }
+  .hero { min-height: 470px; padding: 45px 7%; }
+  .hero h2 { font-size: 49px; }
+  .intro { padding: 60px 20px 40px; }
+  .categories { padding: 10px 4% 55px; }
+  .category-grid { gap: 12px; }
+  .category-card img { height: 175px; }
+  .category-card h3 { font-size: 21px; }
+  .category-card .card-text { padding: 13px 5px 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+  ΑΝΘΟΔΕΣΜΕΣ & ΔΩΡΑ ΜΕ ΠΑΡΑΔΟΣΗ ΣΕ ΟΛΗ ΤΗ ΛΕΣΒΟ
+</div>
+
+<header>
+  <div class="brand">
+    <h1>BEAUTY FLOWERS</h1>
+    <p>By Ταξιαρχούλα Καρολίδη</p>
+  </div>
+
+  <nav>
+    <a href="#arxiki">Αρχική</a>
+    <a href="#christmas">Χριστούγεννα</a>
+    <a href="#mpouketa">Μπουκέτα</a>
+    <a href="#syntheσεις">Συνθέσεις</a>
+    <a href="#gennisi">Γέννηση</a>
+    <a href="#fyta">Φυτά</a>
+    <a href="#rose-bears">Rose Bears</a>
+    <a href="#forever-roses">Forever Roses</a>
+    <a href="#syllypitiria">Συλλυπητήρια</a>
+    <a href="#kosmimata">Ασημένια κοσμήματα</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="arxiki">
+  <div class="hero-content">
+    <div class="small">BEAUTY FLOWERS · LESVOS</div>
+    <h2>Η ομορφιά των λουλουδιών, σε κάθε στιγμή.</h2>
+    <p>
+      Ανακαλύψτε μοναδικές ανθοδέσμες, εντυπωσιακές συνθέσεις
+      και ξεχωριστά δώρα που εκφράζουν όσα νιώθετε.
+    </p>
+    <a class="btn" href="#categories">ΑΝΑΚΑΛΥΨΤΕ ΤΗ ΣΥΛΛΟΓΗ</a>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="eyebrow">WELCOME TO BEAUTY FLOWERS</div>
+  <h2>Λουλούδια γεμάτα συναίσθημα</h2>
+  <p>
+    Κάθε λουλούδι έχει τη δική του ιστορία.
+    Δημιουργούμε όμορφες στιγμές με ξεχωριστές ανθοδέσμες,
+    κομψές συνθέσεις και δώρα για κάθε περίσταση.
+  </p>
+</section>
+
+<section class="categories" id="categories">
+  <div class="section-heading">
+    <div class="eyebrow">DISCOVER OUR COLLECTION</div>
+    <h2 class="section-title">Οι συλλογές μας</h2>
+  </div>
+
+  <div class="category-grid">
+
+    <a class="category-card" id="christmas" href="#christmas">
+      <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80" alt="Χριστουγεννιάτικη διακόσμηση">
+      <div class="card-text"><h3>Χριστούγεννα</h3><span>CHRISTMAS COLLECTION</span></div>
+    </a>
+
+    <a class="category-card" id="mpouketa" href="#mpouketa">
+      <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80" alt="Ανθοδέσμη λουλουδιών">
+      <div class="card-text"><h3>Μπουκέτα</h3><span>FLOWER BOUQUETS</span></div>
+    </a>
+
+    <a class="category-card" id="syntheσεις" href="#syntheσεις">
+      <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=800&q=80" alt="Ανθική σύνθεση">
+      <div class="card-text"><h3>Συνθέσεις</h3><span>FLOWER ARRANGEMENTS</span></div>
+    </a>
+
+    <a class="category-card" id="gennisi" href="#gennisi">
+      <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80" alt="Δώρο γέννησης">
+      <div class="card-text"><h3>Γέννηση</h3><span>NEW BABY GIFTS</span></div>
+    </a>
+
+    <a class="category-card" id="fyta" href="#fyta">
+      <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=800&q=80" alt="Φυτά εσωτερικού χώρου">
+      <div class="card-text"><h3>Φυτά</h3><span>PLANTS</span></div>
+    </a>
+
+    <a class="category-card" id="rose-bears" href="#rose-bears">
+      <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80" alt="Rose Bear δώρο">
+      <div class="card-text"><h3>Rose Bears</h3><span>UNIQUE GIFTS</span></div>
+    </a>
+
+    <a class="category-card" id="forever-roses" href="#forever-roses">
+      <img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=800&q=80" alt="Forever Roses">
+      <div class="card-text"><h3>Forever Roses</h3><span>ETERNAL BEAUTY</span></div>
+    </a>
+
+    <a class="category-card" id="syllypitiria" href="#syllypitiria">
+      <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80" alt="Λευκά λουλούδια">
+      <div class="card-text"><h3>Συλλυπητήρια</h3><span>SYMPATHY FLOWERS</span></div>
+    </a>
+
+    <a class="category-card" id="kosmimata" href="#kosmimata">
+      <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80" alt="Ασημένια κοσμήματα">
+      <div class="card-text"><h3>Ασημένια κοσμήματα</h3><span>SILVER JEWELLERY</span></div>
+    </a>
+
+  </div>
+</section>
+
+<section class="banner">
+  <div class="eyebrow">SPECIAL MOMENTS DESERVE SPECIAL FLOWERS</div>
+  <h2>Κάθε περίσταση αξίζει κάτι ξεχωριστό</h2>
+  <p>Χαρίστε λουλούδια. Χαρίστε συναισθήματα.</p>
+  <a class="btn" href="#categories">ΕΞΕΡΕΥΝΗΣΤΕ ΤΙΣ ΣΥΛΛΟΓΕΣ</a>
+</section>
+</main>
+
+<footer>
+  <h2>BEAUTY FLOWERS</h2>
+  <div class="owner">By Ταξιαρχούλα Καρολίδη</div>
+  <div class="footer-info">
+    Λουλούδια · Ανθοδέσμες · Συνθέσεις · Δώρα<br>
+    Παραδόσεις σε όλη τη Λέσβο
+  </div>
+  <div class="copyright">
+    © 2026 BEAUTY FLOWERS. ALL RIGHTS RESERVED.
+  </div>
+</footer>
+
+</body>
+</html>
