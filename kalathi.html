@@ -1,1 +1,298 @@
 
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fffaf8">
+<title>Το καλάθι μου | BEAUTY FLOWERS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --rose:#b98586;
+ --gold:#b99b6b;
+ --dark:#493a35;
+ --cream:#fffaf8;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {font-family:'Montserrat',sans-serif;color:var(--dark);background:var(--cream)}
+a {text-decoration:none;color:inherit}
+.topbar {background:#ad8580;color:white;text-align:center;padding:10px;font-size:10px;letter-spacing:2px}
+header {background:white;text-align:center;padding:20px 15px;box-shadow:0 2px 15px #0000000a}
+header img {width:260px;max-width:85%;height:auto}
+header p {font:18px 'Cormorant Garamond',serif;color:#80615c;margin-top:5px}
+main {max-width:950px;margin:45px auto;padding:0 18px 70px}
+h1 {font:500 48px 'Cormorant Garamond',serif;color:#755955;text-align:center;margin-bottom:8px}
+.subtitle {text-align:center;font-size:11px;color:#877975;margin-bottom:35px}
+.panel {background:white;padding:28px;margin-bottom:22px;box-shadow:0 5px 25px #50322808}
+h2 {font:500 29px 'Cormorant Garamond',serif;color:#755955;margin-bottom:20px}
+.cart-item {display:flex;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid #eee}
+.cart-item img {width:85px;height:85px;object-fit:cover}
+.item-info {flex:1}
+.item-info h3 {font:500 22px 'Cormorant Garamond',serif}
+.item-info p {font-size:12px;color:#877975;margin-top:5px}
+.qty {display:flex;align-items:center;gap:9px}
+.qty button {width:28px;height:28px;background:white;border:1px solid #ddc9b9;color:#755955}
+.remove {display:block;border:0;background:none;color:#b98586;font-size:10px;margin-top:7px}
+.total {text-align:right;font-size:19px;font-weight:600;padding-top:22px}
+.note {font-size:10px;color:#95847e;text-align:right;margin-top:8px;line-height:1.7}
+.empty {text-align:center;padding:35px 10px;color:#877975;font-size:13px;line-height:2}
+.continue {display:inline-block;margin-top:18px;border:1px solid var(--gold);padding:12px 20px;font-size:10px;letter-spacing:1px;color:#80615c}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field {display:flex;flex-direction:column;gap:7px}
+.field.full {grid-column:1/-1}
+label {font-size:10px;letter-spacing:.5px;color:#80615c}
+input,select,textarea {width:100%;padding:13px;border:1px solid #e8dcd7;background:#fffdfc;font:12px 'Montserrat',sans-serif;color:var(--dark);border-radius:0}
+textarea {min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus {outline:1px solid var(--rose)}
+.required {color:#b66b6b}
+.submit {width:100%;border:0;background:#80615c;color:white;padding:17px;font:11px 'Montserrat',sans-serif;letter-spacing:2px;margin-top:22px}
+.submit:hover {background:var(--gold)}
+.submit:disabled {opacity:.6;cursor:not-allowed}
+.info {font-size:10px;color:#8e7c75;line-height:1.8;margin-top:14px}
+footer {background:#382f2e;color:white;padding:35px 20px;text-align:center}
+footer h2 {font:400 30px 'Cormorant Garamond',serif;letter-spacing:4px;color:white;margin:0}
+footer p {font-size:10px;color:#d8c9c4;margin-top:8px;line-height:1.8}
+@media(max-width:600px) {
+ main {margin:30px auto;padding:0 12px 45px}
+ h1 {font-size:39px}
+ .panel {padding:18px 14px}
+ .form-grid {grid-template-columns:1fr}
+ .field.full {grid-column:auto}
+ .cart-item {gap:9px}
+ .cart-item img {width:62px;height:62px}
+ .item-info h3 {font-size:18px}
+ .qty {gap:5px}
+}
+</style>
+</head>
+
+<body>
+<div class="topbar">BEAUTY FLOWERS · ΠΑΡΑΔΟΣΕΙΣ ΣΕ ΟΛΗ ΤΗ ΛΕΣΒΟ</div>
+
+<header>
+ <a href="index.html">
+  <img src="logo.png" alt="BEAUTY FLOWERS By Ταξιαρχούλα Καρολίδη">
+ </a>
+ <p>By Ταξιαρχούλα Καρολίδη</p>
+</header>
+
+<main>
+ <h1>Το καλάθι μου</h1>
+ <p class="subtitle">Ελέγξτε την παραγγελία σας και συμπληρώστε τα στοιχεία παράδοσης</p>
+
+ <section class="panel">
+  <h2>Τα προϊόντα σας</h2>
+  <div id="cart-items"></div>
+  <div id="cart-total"></div>
+  <a class="continue" href="index.html">← ΣΥΝΕΧΙΣΗ ΑΓΟΡΩΝ</a>
+ </section>
+
+ <form id="order-form" action="https://formsubmit.co/mesagrosflowers@gmail.com" method="POST">
+  <input type="hidden" name="_subject" value="Νέα παραγγελία BEAUTY FLOWERS">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="true">
+  <input type="hidden" name="Αναλυτική παραγγελία" id="order-details">
+  <input type="hidden" name="Σύνολο προϊόντων" id="order-total">
+
+  <section class="panel">
+   <h2>Στοιχεία πελάτη</h2>
+   <div class="form-grid">
+    <div class="field">
+     <label for="customer-name">Ονοματεπώνυμο <span class="required">*</span></label>
+     <input id="customer-name" name="Ονοματεπώνυμο πελάτη" required>
+    </div>
+    <div class="field">
+     <label for="customer-phone">Τηλέφωνο επικοινωνίας <span class="required">*</span></label>
+     <input id="customer-phone" name="Τηλέφωνο πελάτη" type="tel" required>
+    </div>
+    <div class="field full">
+     <label for="customer-email">Email</label>
+     <input id="customer-email" name="Email πελάτη" type="email">
+    </div>
+   </div>
+  </section>
+
+  <section class="panel">
+   <h2>Στοιχεία παραλήπτη και παράδοσης</h2>
+   <div class="form-grid">
+    <div class="field">
+     <label for="recipient-name">Ονοματεπώνυμο παραλήπτη <span class="required">*</span></label>
+     <input id="recipient-name" name="Ονοματεπώνυμο παραλήπτη" required>
+    </div>
+    <div class="field">
+     <label for="recipient-phone">Τηλέφωνο παραλήπτη</label>
+     <input id="recipient-phone" name="Τηλέφωνο παραλήπτη" type="tel">
+    </div>
+    <div class="field full">
+     <label for="address">Διεύθυνση παράδοσης <span class="required">*</span></label>
+     <input id="address" name="Διεύθυνση παράδοσης" required placeholder="Οδός, αριθμός, περιοχή">
+    </div>
+    <div class="field">
+     <label for="delivery-date">Ημερομηνία παράδοσης <span class="required">*</span></label>
+     <input id="delivery-date" name="Ημερομηνία παράδοσης" type="date" required>
+    </div>
+    <div class="field">
+     <label for="delivery-time">Επιθυμητή ώρα</label>
+     <select id="delivery-time" name="Επιθυμητή ώρα">
+      <option value="">Δεν υπάρχει προτίμηση</option>
+      <option>Πρωί</option>
+      <option>Μεσημέρι</option>
+      <option>Απόγευμα</option>
+      <option>Συγκεκριμένη ώρα - θα επικοινωνήσουμε</option>
+     </select>
+    </div>
+   </div>
+  </section>
+
+  <section class="panel">
+   <h2>Μήνυμα και επιπλέον πληροφορίες</h2>
+   <div class="form-grid">
+    <div class="field full">
+     <label for="card-message">Μήνυμα για την ευχετήρια κάρτα</label>
+     <textarea id="card-message" name="Μήνυμα κάρτας" placeholder="Γράψτε εδώ το μήνυμα που θέλετε να συνοδεύει τα λουλούδια..."></textarea>
+    </div>
+    <div class="field full">
+     <label for="notes">Άλλες πληροφορίες για την παραγγελία</label>
+     <textarea id="notes" name="Επιπλέον πληροφορίες" placeholder="Οτιδήποτε άλλο πρέπει να γνωρίζουμε..."></textarea>
+    </div>
+   </div>
+   <p class="info">Η αποστολή της φόρμας αποτελεί αίτημα παραγγελίας. Θα επικοινωνήσουμε μαζί σας για επιβεβαίωση διαθεσιμότητας, τελικής τιμής και εξόδων παράδοσης.</p>
+   <button class="submit" id="submit-button" type="submit">ΑΠΟΣΤΟΛΗ ΠΑΡΑΓΓΕΛΙΑΣ</button>
+  </section>
+ </form>
+</main>
+
+<footer>
+ <h2>BEAUTY FLOWERS</h2>
+ <p>By Ταξιαρχούλα Καρολίδη<br>Λουλούδια · Ανθοδέσμες · Συνθέσεις · Δώρα<br>Παραδόσεις σε όλη τη Λέσβο</p>
+</footer>
+
+<script>
+const CART_KEY = 'beautyFlowersCart';
+
+function getCart() {
+ try {
+  const saved = localStorage.getItem(CART_KEY);
+  return saved ? JSON.parse(saved) : [];
+ } catch (error) {
+  return [];
+ }
+}
+
+let cart = getCart();
+
+const photo = id =>
+ `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=85`;
+
+function saveCart() {
+ localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+
+function euro(value) {
+ return Number(value).toFixed(2).replace('.', ',') + ' €';
+}
+
+function renderCart() {
+ const container = document.getElementById('cart-items');
+ const totalBox = document.getElementById('cart-total');
+ const form = document.getElementById('order-form');
+
+ if (!cart.length) {
+  container.innerHTML = `
+   <div class="empty">
+    Το καλάθι σας είναι άδειο.<br>
+    Επιλέξτε τα αγαπημένα σας προϊόντα για να συνεχίσετε.
+   </div>`;
+  totalBox.innerHTML = '';
+  form.style.display = 'none';
+  return;
+ }
+
+ form.style.display = 'block';
+
+ container.innerHTML = cart.map(item => `
+  <div class="cart-item">
+   <img src="${photo(item.image)}" alt="">
+   <div class="item-info">
+    <h3>${escapeHTML(item.name)}</h3>
+    <p>${euro(item.price)} / τεμάχιο</p>
+    <button class="remove" type="button" onclick="removeItem(${Number(item.id)})">ΑΦΑΙΡΕΣΗ</button>
+   </div>
+   <div class="qty">
+    <button type="button" onclick="changeQty(${Number(item.id)},-1)">−</button>
+    <span>${Number(item.qty)}</span>
+    <button type="button" onclick="changeQty(${Number(item.id)},1)">+</button>
+   </div>
+  </div>
+ `).join('');
+
+ const total = cart.reduce((sum,item) =>
+  sum + Number(item.price) * Number(item.qty), 0);
+
+ totalBox.innerHTML = `
+  <div class="total">Σύνολο προϊόντων: ${euro(total)}</div>
+  <p class="note">Οι τιμές είναι ενδεικτικές. Τα έξοδα παράδοσης δεν περιλαμβάνονται.<br>Η τελική τιμή θα επιβεβαιωθεί από το ανθοπωλείο.</p>
+ `;
+}
+
+function escapeHTML(value) {
+ return String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[char]));
+}
+
+function changeQty(id, amount) {
+ const item = cart.find(p => Number(p.id) === id);
+ if (!item) return;
+ item.qty = Number(item.qty) + amount;
+ if (item.qty <= 0) {
+  cart = cart.filter(p => Number(p.id) !== id);
+ }
+ saveCart();
+ renderCart();
+}
+
+function removeItem(id) {
+ cart = cart.filter(p => Number(p.id) !== id);
+ saveCart();
+ renderCart();
+}
+
+const dateInput = document.getElementById('delivery-date');
+const today = new Date();
+const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+ .toISOString().split('T')[0];
+dateInput.min = localToday;
+
+document.getElementById('order-form').addEventListener('submit', function(event) {
+ if (!cart.length) {
+  event.preventDefault();
+  alert('Το καλάθι σας είναι άδειο.');
+  return;
+ }
+
+ const total = cart.reduce((sum,item) =>
+  sum + Number(item.price) * Number(item.qty), 0);
+
+ const details = cart.map(item =>
+  `${item.name} | Ποσότητα: ${item.qty} | Τιμή τεμαχίου: ${euro(item.price)} | Αξία: ${euro(Number(item.price) * Number(item.qty))}`
+ ).join('\n');
+
+ document.getElementById('order-details').value = details;
+ document.getElementById('order-total').value = euro(total);
+});
+
+renderCart();
+</script>
+</body>
+</html>
