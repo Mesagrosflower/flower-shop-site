@@ -535,7 +535,10 @@ function renderCart() {
 
     total += itemTotal;
 
-    const image = item.image || item.img || '';
+    const imageValue = item.image || item.img || '';
+    const image = imageValue
+      ? (imageValue.startsWith('http') ? imageValue : `https://images.unsplash.com/${imageValue}?auto=format&fit=crop&w=800&q=85`)
+      : '';
     const name = item.name || item.title || 'Προϊόν';
 
     const row = document.createElement('div');
