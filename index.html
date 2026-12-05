@@ -72,6 +72,29 @@ nav a:hover,nav button:hover {color:var(--rose)}
 .price {font-size:15px;font-weight:600;color:#9e7771;margin:13px}
 .add-btn {background:#80615c;color:white;border:0;padding:12px 22px;font-size:10px;letter-spacing:1px}
 .add-btn:hover {background:var(--gold)}
+
+.special-orders {padding:75px 6%;background:#fffaf8}
+.special-orders-heading {text-align:center;max-width:760px;margin:0 auto 38px}
+.special-orders-heading h2 {font:500 clamp(34px,5vw,48px) 'Cormorant Garamond',serif;color:#755955;margin-bottom:14px}
+.special-orders-heading p {font-size:12px;line-height:2;color:#817572}
+.special-order-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1200px;margin:0 auto 45px}
+.special-order-card {background:white;text-align:center;padding-bottom:22px;box-shadow:0 5px 22px #5032280d}
+.special-order-card img {width:100%;height:250px;object-fit:cover;display:block}
+.special-order-card h3 {font:500 25px 'Cormorant Garamond',serif;color:#755955;margin:18px 8px 7px}
+.special-order-card p {font-size:11px;line-height:1.8;color:#877975;padding:0 18px}
+.special-order-form {max-width:760px;margin:0 auto;background:white;padding:30px;border:1px solid #f1e5e0}
+.special-order-form h3 {font:500 30px 'Cormorant Garamond',serif;color:#755955;text-align:center;margin-bottom:22px}
+.special-order-fields {display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.special-order-field {margin-bottom:15px}
+.special-order-field.full {grid-column:1/-1}
+.special-order-field label {display:block;font-size:11px;margin-bottom:7px;color:#806f69}
+.special-order-field input,.special-order-field select,.special-order-field textarea {width:100%;padding:13px;border:1px solid #dfd2c9;border-radius:4px;font:12px 'Montserrat',sans-serif;color:var(--dark);background:white}
+.special-order-field textarea {min-height:110px;resize:vertical}
+.special-order-submit {display:block;margin:10px auto 0;padding:15px 28px;background:#80615c;color:white;border:0;font-size:10px;letter-spacing:2px}
+.special-order-submit:hover {background:var(--gold)}
+@media(max-width:800px) {.special-order-grid {grid-template-columns:1fr 1fr}.special-order-card img {height:210px}}
+@media(max-width:500px) {.special-orders {padding:50px 5%}.special-order-grid {grid-template-columns:1fr;gap:16px}.special-order-card img {height:230px}.special-order-form {padding:20px 15px}.special-order-fields {grid-template-columns:1fr}.special-order-field.full {grid-column:auto}}
+
 .banner {padding:80px 20px;text-align:center;background:#f5e9e7}
 .banner h2 {font:500 45px 'Cormorant Garamond',serif;color:#755955;margin-bottom:15px}
 .banner p {font-size:12px;color:#806f69;margin-bottom:25px}
@@ -153,6 +176,68 @@ footer .owner {color:#d3b88a;font:19px 'Cormorant Garamond',serif;margin-top:5px
    <h2 class="section-title">Οι συλλογές μας</h2>
   </div>
   <div class="category-grid" id="category-grid"></div>
+ </section>
+
+
+ <section class="special-orders" id="special-orders">
+  <div class="special-orders-heading">
+   <div class="eyebrow">YOUR SPECIAL MOMENTS</div>
+   <h2>Ξεχωριστές στιγμές, ξεχωριστές δημιουργίες</h2>
+   <p>Ετοιμάζουμε floral δημιουργίες για γάμους, βαπτίσεις και κάθε σημαντική περίσταση. Πείτε μας τι έχετε φανταστεί και θα επικοινωνήσουμε μαζί σας για να συζητήσουμε τις λεπτομέρειες.</p>
+  </div>
+  <div class="special-order-grid">
+   <article class="special-order-card">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Ανθοστολισμός γάμου με λουλούδια">
+    <h3>Γάμοι & Αρραβώνες</h3>
+    <p>Ανθοδέσμες νύφης, στολισμοί και λουλουδένιες λεπτομέρειες για τη μεγάλη σας ημέρα.</p>
+   </article>
+   <article class="special-order-card">
+    <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=85" alt="Ρομαντικός στολισμός εκδήλωσης με λουλούδια">
+    <h3>Βαπτίσεις</h3>
+    <p>Όμορφες συνθέσεις και διακοσμητικές πινελιές για μια γλυκιά και αξέχαστη ημέρα.</p>
+   </article>
+   <article class="special-order-card">
+    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85" alt="Πολύχρωμη σύνθεση λουλουδιών για ειδική περίσταση">
+    <h3>Εκδηλώσεις & Δώρα</h3>
+    <p>Προσωπικές και επαγγελματικές εκδηλώσεις, γενέθλια και ιδιαίτερες εκπλήξεις.</p>
+   </article>
+  </div>
+  <form class="special-order-form" action="https://formsubmit.co/mesagrosflowers@gmail.com" method="POST">
+   <input type="hidden" name="_subject" value="Νέο αίτημα ειδικής παραγγελίας - BEAUTY FLOWERS">
+   <input type="hidden" name="_template" value="table">
+   <input type="hidden" name="_captcha" value="false">
+   <h3>Ζητήστε προσφορά</h3>
+   <div class="special-order-fields">
+    <div class="special-order-field">
+     <label for="special-name">Ονοματεπώνυμο *</label>
+     <input id="special-name" name="Ονοματεπώνυμο" type="text" required>
+    </div>
+    <div class="special-order-field">
+     <label for="special-phone">Τηλέφωνο επικοινωνίας *</label>
+     <input id="special-phone" name="Τηλέφωνο επικοινωνίας" type="tel" required>
+    </div>
+    <div class="special-order-field">
+     <label for="special-type">Είδος εκδήλωσης *</label>
+     <select id="special-type" name="Είδος εκδήλωσης" required>
+      <option value="">Επιλέξτε εκδήλωση</option>
+      <option>Γάμος</option>
+      <option>Αρραβώνας</option>
+      <option>Βάπτιση</option>
+      <option>Γενέθλια</option>
+      <option>Άλλη εκδήλωση</option>
+     </select>
+    </div>
+    <div class="special-order-field">
+     <label for="special-date">Ημερομηνία εκδήλωσης</label>
+     <input id="special-date" name="Ημερομηνία εκδήλωσης" type="text" placeholder="π.χ. 25-06-2027">
+    </div>
+    <div class="special-order-field full">
+     <label for="special-details">Πείτε μας τι χρειάζεστε *</label>
+     <textarea id="special-details" name="Περιγραφή και λεπτομέρειες" placeholder="Περιγράψτε μας την ιδέα σας, την περιοχή και ό,τι άλλο θεωρείτε σημαντικό..." required></textarea>
+    </div>
+   </div>
+   <button class="special-order-submit" type="submit">ΑΠΟΣΤΟΛΗ ΑΙΤΗΜΑΤΟΣ</button>
+  </form>
  </section>
 
  <section class="banner">
