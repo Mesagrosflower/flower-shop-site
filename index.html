@@ -4,35 +4,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fffaf9">
+<meta name="theme-color" content="#fffaf8">
 <meta name="description" content="BEAUTY FLOWERS By Ταξιαρχούλα Καρολίδη. Ανθοδέσμες, λουλούδια, φυτά και ξεχωριστά δώρα σε όλη τη Λέσβο.">
 <title>BEAUTY FLOWERS | By Ταξιαρχούλα Καρολίδη</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --pink: #f5e5e5;
-  --rose: #bd8588;
-  --gold: #b69a69;
-  --dark: #38302e;
+  --pink: #f3e5e3;
+  --rose: #b98586;
+  --gold: #b99b6b;
+  --dark: #493a35;
   --cream: #fffaf8;
   --white: #ffffff;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Montserrat', sans-serif;
   color: var(--dark);
-  background: var(--white);
+  background: white;
 }
 
-a { text-decoration: none; color: inherit; }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
 .topbar {
   background: #ad8580;
@@ -44,7 +50,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 header {
-  background: rgba(255,255,255,.97);
+  background: rgba(255,255,255,.98);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -53,32 +59,27 @@ header {
 
 .brand {
   text-align: center;
-  padding: 22px 15px 15px;
+  padding: 10px 15px;
 }
 
-.brand h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(32px, 5vw, 48px);
-  letter-spacing: 7px;
-  font-weight: 500;
-  color: #80615c;
-}
-
-.brand p {
-  font-family: 'Cormorant Garamond', serif;
-  color: var(--gold);
-  font-size: 18px;
-  letter-spacing: 2px;
-  margin-top: 3px;
+.brand img {
+  display: block;
+  width: 205px;
+  max-width: 75%;
+  height: auto;
+  max-height: 145px;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
 nav {
   display: flex;
   justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 8px 25px;
-  padding: 14px 15px 19px;
-  border-top: 1px solid #f4eeee;
+  gap: 8px 24px;
+  padding: 13px 15px 17px;
+  border-top: 1px solid #f1e9e5;
 }
 
 nav a {
@@ -88,12 +89,14 @@ nav a {
   transition: color .2s;
 }
 
-nav a:hover { color: var(--rose); }
+nav a:hover {
+  color: var(--rose);
+}
 
 .hero {
   min-height: 570px;
   background:
-    linear-gradient(90deg, rgba(28,20,19,.58), rgba(28,20,19,.06)),
+    linear-gradient(90deg, rgba(40,25,24,.56), rgba(40,25,24,.08)),
     url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=85') center 45%/cover;
   display: flex;
   align-items: center;
@@ -101,7 +104,9 @@ nav a:hover { color: var(--rose); }
   color: white;
 }
 
-.hero-content { max-width: 550px; }
+.hero-content {
+  max-width: 560px;
+}
 
 .hero .small {
   letter-spacing: 5px;
@@ -152,7 +157,8 @@ nav a:hover { color: var(--rose); }
   margin-bottom: 15px;
 }
 
-.intro h2, .section-title {
+.intro h2,
+.section-title {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(34px, 5vw, 48px);
   font-weight: 500;
@@ -205,7 +211,9 @@ nav a:hover { color: var(--rose); }
   transition: transform .5s;
 }
 
-.category-card:hover img { transform: scale(1.04); }
+.category-card:hover img {
+  transform: scale(1.04);
+}
 
 .category-card .card-text {
   padding: 20px 10px 23px;
@@ -293,26 +301,74 @@ footer .copyright {
 }
 
 @media(max-width: 800px) {
-  nav { gap: 14px 17px; }
-  .category-grid { grid-template-columns: repeat(2, 1fr); }
-  .category-card img { height: 240px; }
-  .hero { min-height: 490px; }
+  nav {
+    gap: 14px 17px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category-card img {
+    height: 240px;
+  }
+
+  .hero {
+    min-height: 490px;
+  }
 }
 
 @media(max-width: 500px) {
-  .brand { padding: 18px 8px 12px; }
-  .brand h1 { font-size: 29px; letter-spacing: 4px; }
-  .brand p { font-size: 16px; }
-  nav { gap: 14px 13px; padding: 14px 10px; }
-  nav a { font-size: 9px; }
-  .hero { min-height: 470px; padding: 45px 7%; }
-  .hero h2 { font-size: 49px; }
-  .intro { padding: 60px 20px 40px; }
-  .categories { padding: 10px 4% 55px; }
-  .category-grid { gap: 12px; }
-  .category-card img { height: 175px; }
-  .category-card h3 { font-size: 21px; }
-  .category-card .card-text { padding: 13px 5px 16px; }
+  .brand {
+    padding: 8px 8px;
+  }
+
+  .brand img {
+    width: 165px;
+    max-height: 120px;
+  }
+
+  nav {
+    gap: 13px 12px;
+    padding: 13px 9px;
+  }
+
+  nav a {
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 470px;
+    padding: 45px 7%;
+  }
+
+  .hero h2 {
+    font-size: 49px;
+  }
+
+  .intro {
+    padding: 60px 20px 40px;
+  }
+
+  .categories {
+    padding: 10px 4% 55px;
+  }
+
+  .category-grid {
+    gap: 12px;
+  }
+
+  .category-card img {
+    height: 175px;
+  }
+
+  .category-card h3 {
+    font-size: 21px;
+  }
+
+  .category-card .card-text {
+    padding: 13px 5px 16px;
+  }
 }
 </style>
 </head>
@@ -325,8 +381,7 @@ footer .copyright {
 
 <header>
   <div class="brand">
-    <h1>BEAUTY FLOWERS</h1>
-    <p>By Ταξιαρχούλα Καρολίδη</p>
+    <img src="logo.png" alt="BEAUTY FLOWERS By Ταξιαρχούλα Καρολίδη">
   </div>
 
   <nav>
@@ -344,6 +399,7 @@ footer .copyright {
 </header>
 
 <main>
+
 <section class="hero" id="arxiki">
   <div class="hero-content">
     <div class="small">BEAUTY FLOWERS · LESVOS</div>
@@ -428,6 +484,7 @@ footer .copyright {
   <p>Χαρίστε λουλούδια. Χαρίστε συναισθήματα.</p>
   <a class="btn" href="#categories">ΕΞΕΡΕΥΝΗΣΤΕ ΤΙΣ ΣΥΛΛΟΓΕΣ</a>
 </section>
+
 </main>
 
 <footer>
